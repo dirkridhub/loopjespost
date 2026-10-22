@@ -10,7 +10,7 @@ website: https://loopgroephuissen.nl/
 inschrijfpagina:
 
 inschrijving:
-  status: onbekend
+  status:
   opent_datum:
   opent_tijd:
 

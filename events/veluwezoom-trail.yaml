@@ -10,14 +10,14 @@ website: https://cairnadventures.nl/trail/veluwezoom-trail/
 inschrijfpagina:
 
 inschrijving:
-  status: onbekend
+  status: onbekend             # correction by Dirk, 2026-10-22
   opent_datum:
   opent_tijd:
 
 bron:
-  url:
-  zin:
-  gecontroleerd_op:
+  url: https://cairnadventures.nl/trail/veluwezoom-trail/
+  zin: "Gecontroleerd door Dirk: de inschrijfpagina gaat nog over 2026, editie 2027 is niet vol."
+  gecontroleerd_op: 2026-10-22
 
 verkoopt_vaak_uit: true
 notities: "Start bij de Veluwse Poort. Eigen site op 16-10-2026: zondag 11 juli 2027; pagina meldt ook 'andere afstanden zitten VOL' (mogelijk nog over 2026)."

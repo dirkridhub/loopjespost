@@ -10,7 +10,7 @@ website: https://lingezegenmarathon.nl/
 inschrijfpagina:
 
 inschrijving:
-  status: onbekend
+  status:
   opent_datum:
   opent_tijd:
 

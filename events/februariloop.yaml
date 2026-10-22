@@ -10,7 +10,7 @@ website: https://www.cbfb.nl/februariloop-2022/
 inschrijfpagina:
 
 inschrijving:
-  status: onbekend
+  status:
   opent_datum:
   opent_tijd:
 

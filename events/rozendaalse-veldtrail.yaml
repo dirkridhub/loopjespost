@@ -10,7 +10,7 @@ website: https://www.bedriegertjeslopers.nl/rozendaalse-veldtrail
 inschrijfpagina:
 
 inschrijving:
-  status: onbekend
+  status:
   opent_datum:
   opent_tijd:
 

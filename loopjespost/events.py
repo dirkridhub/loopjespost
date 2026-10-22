@@ -40,8 +40,8 @@ def validate(data: dict, path: Path) -> dict:
     _check_date(data.get("datum_loopje"), "datum_loopje", path)
 
     reg = data.get("inschrijving") or {}
-    status = reg.get("status") or "onbekend"
-    if status not in STATUSES:
+    status = reg.get("status")
+    if status not in (None, "") and status not in STATUSES:
         raise EventError(f"{path.name}: status '{status}' is onbekend; kies uit {sorted(STATUSES)}")
     _check_date(reg.get("opent_datum"), "inschrijving.opent_datum", path)
     tijd = reg.get("opent_tijd")

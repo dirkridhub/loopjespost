@@ -10,7 +10,7 @@ website: https://7h.nl/zevenheuvelen-wintertrail
 inschrijfpagina:
 
 inschrijving:
-  status: onbekend
+  status:
   opent_datum:
   opent_tijd:
 

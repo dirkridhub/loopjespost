@@ -174,3 +174,15 @@ echte twijfel over een nieuwe datum of status.
 **Nog open:** GitHub start de nachtelijke run elke dag ongeveer 5 uur te laat (rond 10:30 in plaats
 van 05:17). Voor een wekelijkse mail maakt dat niet uit. Voor het "vaker controleren vlak voor een
 opening" (fase 4) wel; daar kiezen we later een oplossing voor.
+
+## 2026-10-22 — Correcties van Dirk gaan altijd voor
+
+**Keuze:** Vult Dirk in een bestand in `events/` een veld in (datum loopje, status, opent op, tijd),
+dan wint dat van de monitor, ook als hij "onbekend" invult. Een leeg veld betekent: "laat de monitor
+het zeggen". Daarom staat `status:` in alle bestanden nu leeg in plaats van op "onbekend".
+Waar de correctie op rust, staat in het `bron`-blok.
+
+Eerste correctie: Veluwezoom Trail. De monitor las "vol", maar die tekst ging nog over 2026 (Dirk, 22-10).
+
+**Waarom:** Sommige sites laten oude tekst staan. Dan moet één correctie genoeg zijn, zonder dat
+de monitor die de volgende nacht weer overschrijft.

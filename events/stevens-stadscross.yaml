@@ -10,7 +10,7 @@ website: https://alfalavalstevensloop.nl/stevens-stadscross
 inschrijfpagina:
 
 inschrijving:
-  status: onbekend
+  status:
   opent_datum:
   opent_tijd:
 

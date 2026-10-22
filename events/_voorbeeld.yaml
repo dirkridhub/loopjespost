@@ -13,9 +13,10 @@ website: https://www.voorbeeldloop.nl
 inschrijfpagina: https://www.voorbeeldloop.nl/inschrijven
 
 # Usually leave this block empty: the monitor stores what it finds in data/state/<id>.json.
-# Fill it in yourself only to correct the monitor; your value then wins.
+# Fill in a field only to correct the monitor: a filled-in field always wins over the monitor,
+# also "onbekend". Note in "bron" where your correction comes from.
 inschrijving:
-  status: onbekend             # nog_niet_open | open | vol | onbekend
+  status:                      # nog_niet_open | open | vol | onbekend
   opent_datum:                 # YYYY-MM-DD, empty if unknown
   opent_tijd:                  # HH:MM (e.g. "00:00" for midnight), empty if unknown
 
