@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-11-30",
-  "hash": "6eab77536ae939779ac2b0c63723ae10ff9e83412daf7fc501074faaed93276d",
+  "gecontroleerd_op": "2026-12-01",
+  "hash": "ce894d891170692aea73edb60002a724bc7c3e348ee0235bb979635c797ddef9",
   "status": {
     "datum_loopje": {
       "bron_url": "",
@@ -23,9 +23,8 @@
     "inschrijving_status": {
       "bron_url": "",
       "bron_zin": "",
-      "reden": "status zonder datum van het loopje",
       "waarde": "onbekend",
-      "zekerheid": "hoog"
+      "zekerheid": "laag"
     }
   }
 }
