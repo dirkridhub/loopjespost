@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-12-03",
-  "hash": "662f674488ccd78b3f81a2b47a7f63a4d4b7095c4b48a68bbc6860e76a5cfdc2",
+  "gecontroleerd_op": "2026-12-04",
+  "hash": "ed6474d34ae573ac740ab3689382ba4a17054a168e598ac181b13b6460f66505",
   "status": {
     "datum_loopje": {
       "bron_url": "https://lingezegenmarathon.nl/",
@@ -22,7 +22,7 @@
     },
     "inschrijving_status": {
       "bron_url": "https://lingezegenmarathon.nl/",
-      "bron_zin": "Loopafstanden uitverkocht",
+      "bron_zin": "De loopafstanden zijn uitverkocht. De wandeltocht is nog open.",
       "waarde": "vol",
       "zekerheid": "hoog"
     }
