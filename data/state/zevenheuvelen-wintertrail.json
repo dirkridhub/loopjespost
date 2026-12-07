@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-12-06",
-  "hash": "0b32136d0c06b7425ab51445ddcc56ef834fb8b116bd7f85188ddaf3bb99fdda",
+  "gecontroleerd_op": "2026-12-07",
+  "hash": "370493e434acffd7a7140fdd8e65ea25fae75b4b11f74d168966f9d8439971c9",
   "status": {
     "datum_loopje": {
       "bron_url": "https://7h.nl/zevenheuvelen-wintertrail",
@@ -24,7 +24,7 @@
       "bron_url": "https://7h.nl/zevenheuvelen-wintertrail",
       "bron_zin": "De inschrijving voor de Zevenheuvelen Wintertrail opent maandag 14 september 2026 om 12:00 uur.",
       "waarde": "open",
-      "zekerheid": "middel"
+      "zekerheid": "hoog"
     }
   }
 }
