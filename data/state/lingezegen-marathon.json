@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-12-09",
-  "hash": "9c64e192eab634a1bde2b99bec7e6df3a5cbf0c26fae0073751d31d2bb5373c2",
+  "gecontroleerd_op": "2026-12-10",
+  "hash": "8d9d50e0b78441f67076ed4fc919a25aa0cb780381da4a0d558bc531c169dfab",
   "status": {
     "datum_loopje": {
       "bron_url": "https://lingezegenmarathon.nl/",
@@ -26,5 +26,6 @@
       "waarde": "vol",
       "zekerheid": "hoog"
     }
-  }
+  },
+  "wacht_op_controle": "https://github.com/dirkridhub/loopjespost/issues/15"
 }
