@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-12-10",
-  "hash": "370493e434acffd7a7140fdd8e65ea25fae75b4b11f74d168966f9d8439971c9",
+  "gecontroleerd_op": "2026-12-11",
+  "hash": "96a36c51598e91c581d0744011c93d93969d989b24cf57a1b5649228664d7f44",
   "status": {
     "datum_loopje": {
       "bron_url": "https://7h.nl/zevenheuvelen-wintertrail",
@@ -26,5 +26,6 @@
       "waarde": "open",
       "zekerheid": "hoog"
     }
-  }
+  },
+  "wacht_op_controle": "https://github.com/dirkridhub/loopjespost/issues/16"
 }
