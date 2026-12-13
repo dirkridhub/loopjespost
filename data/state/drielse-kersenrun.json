@@ -1,6 +1,5 @@
 {
-  "gecontroleerd_op": "2026-12-11",
+  "gecontroleerd_op": "2026-12-13",
   "hash": "5c43cbc25bb376b3bdc42f370fad1ee4298cbe43243723cf5d63060bd1b0e09b",
-  "laatste_fout": "2026-12-12: https://kersenfeestdriel.nl/kersenrun/: HTTPSConnectionPool(host='kersenfeestdriel.nl', port=443): Max retries exceeded with url: /kersenrun/ (Caused by NewConnectionError(\"HTTPSConnection(host='kersenfeestdriel.nl', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
   "wacht_op_controle": "https://github.com/dirkridhub/loopjespost/issues/5"
 }
