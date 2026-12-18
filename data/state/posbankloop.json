@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-12-17",
-  "hash": "f7e9e257ec36b63dedc84483608f85c63956f14347349d72d92e089bd1cb7702",
+  "gecontroleerd_op": "2026-12-18",
+  "hash": "a6c05dcd57dba30d3ff27b19520ebf2fc488c3b234ecd43ff48b6f4159508c21",
   "status": {
     "datum_loopje": {
       "bron_url": "https://deposbankloop.nl/",
@@ -21,10 +21,10 @@
       "zekerheid": "laag"
     },
     "inschrijving_status": {
-      "bron_url": "",
-      "bron_zin": "",
-      "waarde": "onbekend",
-      "zekerheid": "laag"
+      "bron_url": "https://deposbankloop.nl/",
+      "bron_zin": "Op vrijdag 1 januari 2027 openen we de inschrijving voor de Ehrmann Posbankloop 2027",
+      "waarde": "nog_niet_open",
+      "zekerheid": "hoog"
     }
   }
 }

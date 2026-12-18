@@ -1,34 +1,30 @@
 {
-  "gecontroleerd_op": "2026-12-17",
-  "hash": "9b601e2c5bcf9a1fbb5b74aa23dd1e0ef0db72455a2c92dace2ab9b6cebd8af2",
+  "gecontroleerd_op": "2026-12-18",
+  "hash": "e3f009ee0baac21ae7521bb951d51d13bc48d29ef855c28a4cae8450c98faf34",
   "status": {
     "datum_loopje": {
-      "bron_url": "https://zevenheuvelenloop.nl/",
-      "bron_zin": "de start van de Garmin Zevenheuvelenloop is op zondag 15 november om 13:00 uur",
-      "reden": "vorige editie (2026-11-15)",
+      "bron_url": "",
+      "bron_zin": "",
       "waarde": "",
-      "zekerheid": "hoog"
+      "zekerheid": "laag"
     },
     "inschrijving_opent_datum": {
       "bron_url": "",
       "bron_zin": "",
-      "reden": "vorige editie (2026-11-15)",
       "waarde": "",
-      "zekerheid": "hoog"
+      "zekerheid": "laag"
     },
     "inschrijving_opent_tijd": {
       "bron_url": "",
       "bron_zin": "",
-      "reden": "vorige editie (2026-11-15)",
       "waarde": "",
-      "zekerheid": "hoog"
+      "zekerheid": "laag"
     },
     "inschrijving_status": {
       "bron_url": "",
       "bron_zin": "",
-      "reden": "vorige editie (2026-11-15)",
       "waarde": "onbekend",
-      "zekerheid": "hoog"
+      "zekerheid": "laag"
     }
   }
 }

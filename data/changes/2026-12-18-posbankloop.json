@@ -1,0 +1,16 @@
+[
+  {
+    "datum": "2026-12-18",
+    "loopje": "posbankloop",
+    "naam": "Ehrmann Posbankloop",
+    "wijzigingen": [
+      {
+        "bron_url": "https://deposbankloop.nl/",
+        "bron_zin": "Op vrijdag 1 januari 2027 openen we de inschrijving voor de Ehrmann Posbankloop 2027",
+        "nieuw": "nog_niet_open",
+        "oud": "onbekend",
+        "veld": "inschrijving_status"
+      }
+    ]
+  }
+]
