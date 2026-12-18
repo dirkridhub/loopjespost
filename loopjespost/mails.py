@@ -1,0 +1,135 @@
+"""The texts of every mail. Plain and short: mostly text, links to the organiser's own site."""
+from __future__ import annotations
+
+import datetime as dt
+import html
+from dataclasses import dataclass, field
+from urllib.parse import urlencode
+
+from .loopjes import DAG, VOORAF, opening
+from .merk import merk
+
+WEEKDAYS = ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"]
+MONTHS = ["januari", "februari", "maart", "april", "mei", "juni", "juli",
+          "augustus", "september", "oktober", "november", "december"]
+
+
+@dataclass
+class Mail:
+    to: str
+    subject: str
+    text: str
+    html: str
+    headers: dict[str, str] = field(default_factory=dict)
+    send_before: dt.datetime | None = None
+
+
+def link(pad: str, **params) -> str:
+    query = urlencode({k: v for k, v in params.items() if v})
+    return f"{merk()['api_url']}/{pad}" + (f"?{query}" if query else "")
+
+
+def datum(day: dt.date) -> str:
+    return f"{WEEKDAYS[day.weekday()]} {day.day} {MONTHS[day.month - 1]}"
+
+
+def _render(paragraphs: list) -> tuple[str, str]:
+    """paragraphs: strings, or (text, url) for a link on its own line."""
+    text_parts, html_parts = [], []
+    for p in paragraphs:
+        if isinstance(p, tuple):
+            label, url = p
+            text_parts.append(f"{label}:\n{url}")
+            html_parts.append(f'<p><a href="{html.escape(url)}">{html.escape(label)}</a></p>')
+        else:
+            text_parts.append(p)
+            html_parts.append(f"<p>{html.escape(p)}</p>")
+    body = "\n".join(html_parts)
+    page = ('<!doctype html><html><body style="font-family:-apple-system,Segoe UI,Arial,sans-serif;'
+            'font-size:16px;line-height:1.5;color:#1d1d1f;max-width:560px">' + body + "</body></html>")
+    return "\n\n".join(text_parts), page
+
+
+def _footer(sleutel: str, loopje: dict | None) -> list:
+    m = merk()
+    lines = []
+    if loopje:
+        lines.append(f"Je krijgt deze mail omdat je via {m['naam']} een seintje wilde voor {loopje['naam']}. "
+                     "Per loopje krijg je er twee: de dag ervoor en op de dag zelf.")
+        lines.append(("Geen mails meer over dit loopje", link("afmelden", s=sleutel, l=loopje["id"])))
+    lines.append(("Je loopjes bekijken of aanpassen", link("mijn", s=sleutel)))
+    lines.append(("Helemaal afmelden", link("afmelden", s=sleutel)))
+    lines.append("Klopt er iets niet? Beantwoord deze mail, dan kijk ik ernaar.")
+    return ["--"] + lines
+
+
+def _unsubscribe_headers(sleutel: str) -> dict[str, str]:
+    """Lets Gmail and others show their own one-click unsubscribe button."""
+    return {
+        "List-Unsubscribe": f"<{link('afmelden', s=sleutel, klik='1')}>",
+        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    }
+
+
+def bevestiging(email: str, code: str, loopjes: list[dict]) -> Mail:
+    m = merk()
+    names = ", ".join(l["naam"] for l in loopjes) or "je loopjes"
+    text, page = _render([
+        "Hoi,",
+        f"Iemand (hopelijk jij) wil via {m['naam']} een seintje krijgen voor: {names}.",
+        ("Ja, dat klopt: bevestig mijn aanmelding", link("bevestig", c=code)),
+        "Per loopje krijg je twee mails: de dag voordat de inschrijving opent en op de dag zelf. Verder niets.",
+        "Was jij dit niet? Dan hoef je niets te doen. Zonder klik bewaren we je adres niet langer dan 7 dagen.",
+        f"Groet,\n{m['naam']}",
+    ])
+    return Mail(to=email, subject=f"Bevestig je aanmelding bij {m['naam']}", text=text, html=page)
+
+
+def _when(loopje: dict, soort: str) -> tuple[str, str]:
+    """(subject start, sentence) such as ("Morgen om 20:00", "morgen, vrijdag 1 januari, om 20:00")."""
+    open_at = opening(loopje)
+    day = open_at.date()
+    tijd = loopje.get("opent_tijd")
+    if not tijd:
+        if soort == VOORAF:
+            return "Morgen", f"morgen, {datum(day)}. Het tijdstip is niet bekend"
+        return "Vandaag", f"vandaag, {datum(day)}. Het tijdstip is niet bekend, dus kijk vanaf de ochtend op de site"
+    if open_at.hour >= 8:
+        if soort == VOORAF:
+            return f"Morgen om {tijd}", f"morgen, {datum(day)}, om {tijd}"
+        return f"Vandaag om {tijd}", f"vandaag om {tijd}"
+    # Night or early morning: the day mail goes the evening before.
+    eve = day - dt.timedelta(days=1)
+    night = f"in de nacht van {WEEKDAYS[eve.weekday()]} op {datum(day)}, om {tijd}"
+    if soort == VOORAF:
+        return f"In de nacht van {WEEKDAYS[eve.weekday()]} op {WEEKDAYS[day.weekday()]} om {tijd}", night
+    return f"Vannacht om {tijd}", f"vannacht om {tijd} ({datum(day)})"
+
+
+def seintje(email: str, sleutel: str, loopje: dict, soort: str, deadline: dt.datetime) -> Mail:
+    m = merk()
+    start, when = _when(loopje, soort)
+    subject = f"{start} opent de inschrijving van {loopje['naam']}"
+    url = loopje.get("inschrijfpagina") or loopje.get("website")
+    paragraphs = ["Hoi,", f"De inschrijving van {loopje['naam']} opent {when}."]
+    if loopje.get("datum_loopje"):
+        paragraphs.append(f"Het loopje zelf is op {datum(dt.date.fromisoformat(loopje['datum_loopje']))}"
+                          + (f" in {loopje['plaats']}." if loopje.get("plaats") else "."))
+    if loopje.get("verkoopt_vaak_uit"):
+        paragraphs.append("Let op: dit loopje is vaak snel vol. Zorg dat je op tijd bent.")
+    if soort == VOORAF:
+        paragraphs.append("Tip: zet nu een wekker of herinnering. Op de dag zelf krijg je nog een seintje.")
+    paragraphs.append((f"Naar de inschrijving van {loopje['naam']}", url))
+    if loopje.get("bron_zin") and not loopje.get("handmatig"):
+        paragraphs.append(f"Bron: de site van de organisator zegt \"{loopje['bron_zin']}\"")
+    paragraphs.append(f"Succes!\n{m['naam']}")
+    text, page = _render(paragraphs + _footer(sleutel, loopje))
+    return Mail(to=email, subject=subject, text=text, html=page,
+                headers=_unsubscribe_headers(sleutel), send_before=deadline)
+
+
+def melding(subject: str, regels: list[str]) -> Mail:
+    """A message for Dirk himself (sent to the contact address)."""
+    m = merk()
+    text, page = _render(regels)
+    return Mail(to=m["contact_email"], subject=f"[{m['naam']}] {subject}", text=text, html=page)

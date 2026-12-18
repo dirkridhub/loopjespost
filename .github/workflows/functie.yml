@@ -1,0 +1,21 @@
+# Puts the code online at Scaleway (both functions). Start by hand: Actions > "Functie online zetten" > Run workflow.
+# Needs repository secrets SCW_SECRET_KEY, SCW_FUNCTIE_API and SCW_FUNCTIE_VERZEND.
+name: Functie online zetten
+
+on:
+  workflow_dispatch:
+
+jobs:
+  online:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python deploy/bouw_zip.py
+      - run: python deploy/zet_online.py
+        env:
+          SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
+          SCW_FUNCTIE_API: ${{ secrets.SCW_FUNCTIE_API }}
+          SCW_FUNCTIE_VERZEND: ${{ secrets.SCW_FUNCTIE_VERZEND }}

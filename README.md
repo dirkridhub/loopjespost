@@ -1,4 +1,4 @@
-# Loopjespost
+# Loopseintje
 
 Een gratis e-mail die hardlopers laat weten welke loopjes de komende week hun inschrijving openen.
 
@@ -61,3 +61,21 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/pytest            # tests, zonder internet
 .venv/bin/python -m loopjespost.monitor   # echte controle, heeft ANTHROPIC_API_KEY nodig
 ```
+
+## Aanmelden en de twee mails (nieuw, december 2026)
+
+Lezers melden zich aan op de aanmeldpagina, kiezen hun loopjes en krijgen per loopje twee mails.
+Het adresboek staat bij Scaleway, nooit in GitHub.
+
+| Bestand | Wat het doet |
+|---|---|
+| `merk.yaml` | Naam, adressen en Plausible. **De enige plek** waar de naam staat. |
+| `site/` | De aanmeldpagina en de privacyverklaring (sjablonen). |
+| `loopjespost/api.py` | Aanmelden, bevestigen, afmelden, "Jouw loopjes" (draait bij Scaleway). |
+| `loopjespost/verzend.py` | Elk kwartier: welke mails zijn aan de beurt, laatste check, versturen. |
+| `loopjespost/adresboek.py` | Het adresboek (Scaleway-database; lokaal een testbestand). |
+| `loopjespost/mails.py` | De teksten van alle mails. |
+| `deploy/` | Het pakket voor Scaleway en het script om het online te zetten. |
+
+Zelf proberen, zonder accounts: `.venv/bin/python -m loopjespost.lokaal` en open http://localhost:8000.
+Online zetten: zie [docs/online-zetten.md](docs/online-zetten.md).

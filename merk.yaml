@@ -1,0 +1,32 @@
+# De naam en de adressen van de dienst staan alleen hier.
+# Andere naam of domein? Pas het hier aan, bouw de site opnieuw en zet de functie opnieuw online.
+# Alles in de code, de site, de mails en de privacyverklaring haalt het hier vandaan.
+
+naam: Loopseintje
+slogan: Een seintje als de inschrijving opent. Twee mails per loopje, verder niets.
+
+# Waar de aanmeldpagina staat. Tot loopseintje.nl naar de site wijst: het GitHub Pages-adres.
+site_url: https://dirkridhub.github.io/loopjespost
+
+# Waar het aanmeldscript bij Scaleway bereikbaar is. Na het online zetten van de functie
+# zie je dit adres in de Scaleway-console (eindigt op .functions.fnc.fr-par.scw.cloud).
+api_url: http://localhost:8000/api
+
+# Afzender van de mails. Met Gmail als postbode moet dit je eigen gmail-adres zijn;
+# met Scaleway een adres op het gecontroleerde (sub)domein, bijvoorbeeld seintje@post.loopseintje.nl.
+afzender_naam: Loopseintje
+afzender_email: seintje@example.com
+
+# Hier lezen mensen antwoorden en privacyvragen. Een adres waar jij echt leest.
+contact_email: hallo@example.com
+
+# Wie de mails bezorgt, zoals het in de privacyverklaring komt.
+# Testfase met Gmail: "Gmail (Google), alleen tijdens de testfase met bekenden"
+maildienst: Scaleway Transactional Email (Frankrijk)
+
+# Wie de verklaring uitgeeft (voor de privacyverklaring).
+eigenaar: Dirk
+
+# Plausible: plak hier het stukje code uit je Plausible-dashboard
+# (Site settings > General > Site installation). Leeg = geen statistieken.
+plausible_snippet: ""

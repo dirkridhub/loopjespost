@@ -186,3 +186,76 @@ Eerste correctie: Veluwezoom Trail. De monitor las "vol", maar die tekst ging no
 
 **Waarom:** Sommige sites laten oude tekst staan. Dan moet één correctie genoeg zijn, zonder dat
 de monitor die de volgende nacht weer overschrijft.
+
+## 2026-12-18 — Mails aan abonnees via Scaleway Transactional Email
+
+**Keuze:** Zodra er abonnees zijn, versturen we via Scaleway Transactional Email (Parijs), vanaf een
+eigen subdomein (bijvoorbeeld `post.loopseintje.nl`) met SPF, DKIM en DMARC. Elke mail krijgt
+afmelden met één klik. Het adresboek (wie volgt welk loopje) houden we zelf bij; Scaleway is alleen
+de postbode. Het prototype blijft tot dan via Gmail versturen.
+
+**Waarom:** Betalen per verstuurde mail (€ 0,25 per 1.000), geen vast maandbedrag en geen daglimiet,
+data in de EU. Bij 10.000 abonnees met elk 5 loopjes naar schatting € 25 tot 30 per jaar.
+Amazon SES is iets goedkoper maar Amerikaans en ingewikkelder; Lettermint, Brevo en Resend kosten
+€ 150 tot 230 per jaar. Zie [docs/advies-mailinfrastructuur.md](docs/advies-mailinfrastructuur.md)
+en [docs/advies-bezorging.md](docs/advies-bezorging.md). (Dirk, 18-12)
+
+## 2026-12-18 — Adresboek en verzendklok ook bij Scaleway
+
+**Keuze:** Het adresboek (e-mailadressen en gekozen loopjes) komt in een Scaleway Serverless SQL
+Database. Aanmelden, bevestigen en afmelden lopen via kleine Scaleway-scripts (Serverless Functions).
+Het verzendscript draait op vaste tijden als geplande taak bij Scaleway (Serverless Jobs). De
+loopjesdata en de monitor blijven openbaar in GitHub; abonneegegevens komen daar nooit.
+
+**Waarom:** Alle persoonsgegevens bij één Europees bedrijf, met één verwerkersovereenkomst
+(eis uit het privacyadvies). Geplande taken bij Scaleway starten op tijd, anders dan GitHub
+Actions (ca. 5 uur te laat). Naar schatting € 1 tot 5 per maand bij 10.000 abonnees; meten in de
+testfase, met een bestedingslimiet. Tweede keus was Supabase (EU-servers, maar Amerikaans bedrijf).
+Zie [docs/advies-adresboek.md](docs/advies-adresboek.md). (Dirk, 18-12)
+
+## 2026-12-18 — Nieuwe naam: Loopseintje
+
+**Keuze:** De dienst heet voortaan **Loopseintje**, met de domeinen `loopseintje.nl` en
+`loopseintje.com`. Verzendadres wordt `seintje@post.loopseintje.nl`.
+
+**Waarom:** "Loopjespost" klinkt sympathiek, maar "post" suggereert veel mail. De belofte is juist
+één seintje op het juiste moment (twee mails per loopje). Loopseintje zegt dat letterlijk en blijft
+vriendelijk. Beide domeinen waren vrij op 18 december 2026. Zie `docs/advies-naam.md`.
+
+De technische namen (de map `loopjespost/` met de code, de GitHub-repository) blijven voorlopig
+zoals ze zijn. Die hernoemen levert lezers niets op en kan later in één keer.
+
+## 2026-12-18 — Eerste versie voor abonnees: aanmelden, adresboek en twee mails per loopje
+
+**Keuze:**
+- **Aanmelden met bevestigingsmail.** Pas na de klik in de mail staat iemand op de lijst. Een bekend adres krijgt
+  dezelfde melding als een nieuw adres, zodat niemand kan uitzoeken wie abonnee is. Een verborgen veld houdt bots tegen,
+  er gaat hooguit één bevestigingsmail per 10 minuten per adres, en hooguit 200 nieuwe aanmeldingen per uur.
+- **Afmelden:** in elke mail "geen mails meer over dit loopje" en "helemaal afmelden", plus de kopregels voor de
+  afmeldknop van Gmail. Een link in een mail toont eerst een knop, omdat virusscanners in mailboxen links openen.
+  "Helemaal afmelden" verwijdert het adres echt. Via een persoonlijke link ("Jouw loopjes") kun je loopjes toevoegen
+  en weghalen zonder nieuwe bevestiging.
+- **Mailmomenten** (Amsterdamse tijd): tijd bekend en vanaf 08:00: de dag ervoor 19:00 en op de dag een uur van
+  tevoren (niet voor 07:00). Opening voor 08:00 (zoals middernacht): twee avonden ervoor 19:00 en de avond ervoor
+  20:00 ("vannacht om 00:00"). Tijd onbekend: de dag ervoor 19:00 en op de dag 07:00.
+- **Laatste check vlak voor elke mail:** staat de zin waar de datum vandaan komt nog op de site van de organisator?
+  Zo niet, dan gaat de mail niet weg, krijgt Dirk één seintje, en wordt het elk kwartier opnieuw geprobeerd tot de
+  uiterste verzendtijd. Een datum die Dirk zelf in `events/` invult, telt als bevestigd: dan geen site-check.
+  Geen AI nodig voor deze check, dus gratis.
+- **Geen correctiemail** als een datum verschuift nadat de eerste mail weg is. De tweede mail gaat dan gewoon op de
+  nieuwe datum (Dirk: "zien we wel als dat ooit voorkomt").
+- **Verzendklok: een CRON-trigger op een Scaleway-functie** (elk kwartier) in plaats van Serverless Jobs. Hetzelfde
+  effect (op tijd), maar zonder Docker-image: beide functies gebruiken hetzelfde zip-bestand.
+- **Testfase via Gmail**, vanaf een apart Gmail-adres, met de functies en het adresboek al bij Scaleway. Zo kan een
+  vriend testen voordat het domein en Scaleway Transactional Email klaar zijn. Overstappen is één instelling (`POSTBODE`).
+- **Naam en adressen op één plek:** `merk.yaml`. Site, mails en privacyverklaring halen ze daar vandaan.
+- **Statistieken met Plausible** (geen cookies, dus geen cookiebanner). Telt ook aanmeldingen als doel, zonder adressen.
+- **loopjes.json** wordt na elke wijziging in GitHub gebouwd en met de site gepubliceerd. Het verzendscript leest die
+  openbare lijst; er gaat nooit iets van Scaleway terug naar GitHub. Is de lijst ouder dan 36 uur, dan krijgt Dirk een seintje.
+
+**Waarom:** Dit is de kleinste versie die de belofte waarmaakt (twee kloppende mails per loopje) en voldoet aan het
+privacyadvies en het bezorgadvies. Getest met 21 nieuwe tests, op SQLite én op een echte PostgreSQL-database.
+
+**Nog niet gebouwd:** de "wil je blijven?"-mail na 18 maanden zonder loopjes (pas in 2028 nodig), het automatisch
+verwerken van bounces en spamklachten via Scaleway (nu met de hand: `python -m loopjespost.beheer verwijder <adres>`),
+en het vaker controleren van de monitor vlak voor een opening.

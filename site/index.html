@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{naam}}: een seintje als de inschrijving opent</title>
+<meta name="description" content="{{slogan}}">
+<link rel="stylesheet" href="stijl.css">
+{{plausible}}
+</head>
+<body>
+<header>
+  <p class="logo">{{naam}}</p>
+  <h1>Nooit meer te laat voor je loopje</h1>
+  <p class="intro">Populaire loopjes zitten vaak binnen een paar uur vol. Kies hieronder je loopjes en je krijgt
+  per loopje precies twee mails: de dag voordat de inschrijving opent en op de dag zelf. Geen nieuwsbrief, geen reclame.</p>
+</header>
+
+<main>
+<form id="aanmelden" novalidate>
+  <h2>1. Kies je loopjes</h2>
+  <input type="search" id="zoek" placeholder="Zoek op naam of plaats" aria-label="Zoek een loopje">
+  <div id="loopjes">
+{{loopjes}}
+  </div>
+  <p class="klein">Staat je loopje er niet bij? Mail het naar <a href="mailto:{{contact_email}}">{{contact_email}}</a>.</p>
+
+  <h2>2. Je e-mailadres</h2>
+  <input type="email" name="email" id="email" required autocomplete="email" placeholder="jij@voorbeeld.nl" aria-label="E-mailadres">
+  <!-- Only bots fill this in -->
+  <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" class="verstopt" aria-hidden="true">
+
+  <button type="submit" id="knop">Stuur mij een seintje</button>
+  <p class="klein">Je krijgt eerst een mail om je aanmelding te bevestigen. Afmelden kan altijd met één klik.
+  We gebruiken je adres nergens anders voor. Lees de <a href="privacy.html">privacyverklaring</a>.</p>
+  <p id="bericht" role="status" aria-live="polite"></p>
+</form>
+
+<section class="hoe">
+  <h2>Hoe werkt het?</h2>
+  <ol>
+    <li>Wij houden elke dag de sites van de organisatoren in de gaten.</li>
+    <li>De avond voordat de inschrijving opent krijg je een mail, zodat je een wekker kunt zetten.</li>
+    <li>Op de dag zelf krijg je nog een seintje, met een link naar de inschrijving.</li>
+  </ol>
+  <p>Vlak voor elke mail kijken we nog één keer op de site van de organisator. Klopt er iets niet, dan sturen we
+  liever niets dan een verkeerde datum.</p>
+</section>
+</main>
+
+<footer>
+  <p>{{naam}} is een klein project van {{eigenaar}}. Vragen of tips: <a href="mailto:{{contact_email}}">{{contact_email}}</a>
+  · <a href="privacy.html">Privacy</a></p>
+</footer>
+
+<script>
+const API = "{{api_url}}";
+const form = document.getElementById("aanmelden");
+const bericht = document.getElementById("bericht");
+const knop = document.getElementById("knop");
+
+document.getElementById("zoek").addEventListener("input", (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll("#loopjes label").forEach((l) => {
+    l.hidden = q && !l.dataset.zoek.includes(q);
+  });
+});
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const loopjes = [...form.querySelectorAll("input[name=loopjes]:checked")].map((i) => i.value);
+  const email = document.getElementById("email").value.trim();
+  if (!loopjes.length) { toon("Kies minstens één loopje.", true); return; }
+  if (!email.includes("@")) { toon("Vul je e-mailadres in.", true); return; }
+  knop.disabled = true;
+  try {
+    const resp = await fetch(API + "/aanmelden", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, loopjes, website: document.getElementById("website").value }),
+    });
+    const data = await resp.json();
+    toon(data.bericht, !data.ok);
+    if (data.ok) {
+      form.reset();
+      if (window.plausible) window.plausible("Aanmelding", { props: { loopjes: String(loopjes.length) } });
+    }
+  } catch (err) {
+    toon("Dat lukte niet. Controleer je internet en probeer het nog eens.", true);
+  } finally {
+    knop.disabled = false;
+  }
+});
+
+function toon(tekst, fout) {
+  bericht.textContent = tekst;
+  bericht.className = fout ? "fout" : "goed";
+}
+</script>
+</body>
+</html>

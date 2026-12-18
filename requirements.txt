@@ -3,3 +3,4 @@ beautifulsoup4
 pytest
 pyyaml
 requests
+pg8000
