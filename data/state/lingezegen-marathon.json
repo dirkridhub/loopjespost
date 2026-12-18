@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-10-22",
-  "hash": "668f7d72c1ecec43389d2caa95b4da08d1d23c64878d7d055ba97948193510ad",
+  "gecontroleerd_op": "2026-12-18",
+  "hash": "3a330fdeb36f72a7f4120f90d6b753754d484ffd50f00fbb0e713ba80ae40c3e",
   "status": {
     "datum_loopje": {
       "bron_url": "https://lingezegenmarathon.nl/",
@@ -22,9 +22,10 @@
     },
     "inschrijving_status": {
       "bron_url": "https://lingezegenmarathon.nl/",
-      "bron_zin": "Loopafstanden uitverkocht",
+      "bron_zin": "De loopafstanden zijn uitverkocht. De wandeltocht is nog open.",
       "waarde": "vol",
       "zekerheid": "hoog"
     }
-  }
+  },
+  "wacht_op_controle": "https://github.com/dirkridhub/loopjespost/issues/15"
 }

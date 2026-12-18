@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-10-22",
-  "hash": "c5497d3093c3ab42f5b73dd69653f20577457e0e5e5630e33c0a4ab48f918089",
+  "gecontroleerd_op": "2026-12-18",
+  "hash": "ef843bd5eb9f53ee80f63c4daf01d01a1e9423b6bd1dec30b7d3577042bfa427",
   "status": {
     "datum_loopje": {
       "bron_url": "https://derdekerstdagloop.nl/",
@@ -26,5 +26,6 @@
       "waarde": "open",
       "zekerheid": "hoog"
     }
-  }
+  },
+  "wacht_op_controle": "https://github.com/dirkridhub/loopjespost/issues/14"
 }

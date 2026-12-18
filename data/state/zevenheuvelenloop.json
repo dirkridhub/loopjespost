@@ -1,12 +1,12 @@
 {
-  "gecontroleerd_op": "2026-10-22",
-  "hash": "4b38f73358930bc7d7dd3e1c94d117a032f299b9afebd70e703b480f270152cf",
+  "gecontroleerd_op": "2026-12-18",
+  "hash": "e3f009ee0baac21ae7521bb951d51d13bc48d29ef855c28a4cae8450c98faf34",
   "status": {
     "datum_loopje": {
-      "bron_url": "https://zevenheuvelenloop.nl/",
-      "bron_zin": "Garmin Zevenheuvelenloop 15 november 2026",
-      "waarde": "2026-11-15",
-      "zekerheid": "hoog"
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
     },
     "inschrijving_opent_datum": {
       "bron_url": "",
@@ -21,10 +21,10 @@
       "zekerheid": "laag"
     },
     "inschrijving_status": {
-      "bron_url": "https://zevenheuvelenloop.nl/",
-      "bron_zin": "Uitverkocht Garmin Zevenheuvelenloop",
-      "waarde": "vol",
-      "zekerheid": "hoog"
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "onbekend",
+      "zekerheid": "laag"
     }
   }
 }

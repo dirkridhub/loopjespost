@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-10-22",
-  "hash": "a6f4cb5385fbe1356e213782f6ab231f63c16dd66c821e08db866bb576a2b290",
+  "gecontroleerd_op": "2026-12-18",
+  "hash": "024eeaf58d1cff2d30096cba1fd92ff37fe3a718896fb584a96e24a2c032b264",
   "status": {
     "datum_loopje": {
       "bron_url": "https://safaritrail.nl/",
@@ -26,5 +26,6 @@
       "waarde": "open",
       "zekerheid": "hoog"
     }
-  }
+  },
+  "wacht_op_controle": "https://github.com/dirkridhub/loopjespost/issues/13"
 }

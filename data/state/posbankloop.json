@@ -1,33 +1,29 @@
 {
-  "gecontroleerd_op": "2026-10-22",
-  "hash": "95595ef545eb2f5c8dbc33b7bbcc7314055358509cf94a6bc817e954c92d2e35",
+  "gecontroleerd_op": "2026-12-18",
+  "hash": "a6c05dcd57dba30d3ff27b19520ebf2fc488c3b234ecd43ff48b6f4159508c21",
   "status": {
     "datum_loopje": {
       "bron_url": "https://deposbankloop.nl/",
-      "bron_zin": "De Ehrmann Posbankloop ZONDAG 27 SEPTEMBER 2026",
-      "reden": "vorige editie (2026-09-27)",
-      "waarde": "",
+      "bron_zin": "De 31ste Posbankloop: zondag 26 september 2027",
+      "waarde": "2027-09-26",
       "zekerheid": "hoog"
     },
     "inschrijving_opent_datum": {
-      "bron_url": "",
-      "bron_zin": "",
-      "reden": "vorige editie (2026-09-27)",
-      "waarde": "",
+      "bron_url": "https://deposbankloop.nl/",
+      "bron_zin": "Op vrijdag 1 januari 2027 openen we de inschrijving voor de Ehrmann Posbankloop 2027",
+      "waarde": "2027-01-01",
       "zekerheid": "hoog"
     },
     "inschrijving_opent_tijd": {
       "bron_url": "",
       "bron_zin": "",
-      "reden": "vorige editie (2026-09-27)",
       "waarde": "",
-      "zekerheid": "hoog"
+      "zekerheid": "laag"
     },
     "inschrijving_status": {
-      "bron_url": "",
-      "bron_zin": "",
-      "reden": "vorige editie (2026-09-27)",
-      "waarde": "onbekend",
+      "bron_url": "https://deposbankloop.nl/",
+      "bron_zin": "Op vrijdag 1 januari 2027 openen we de inschrijving voor de Ehrmann Posbankloop 2027",
+      "waarde": "nog_niet_open",
       "zekerheid": "hoog"
     }
   }

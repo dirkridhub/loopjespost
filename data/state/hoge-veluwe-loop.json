@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-10-22",
-  "hash": "fa3684c263167cd9e1d697fd9a93ee398e09bf797b6181369b362e6647595ea5",
+  "gecontroleerd_op": "2026-12-18",
+  "hash": "a0d9cd3f0397a7cf23a6310bf2e7b8a064ad5d185cfb1e407272995e0225c173",
   "status": {
     "datum_loopje": {
       "bron_url": "",
@@ -21,10 +21,10 @@
       "zekerheid": "laag"
     },
     "inschrijving_status": {
-      "bron_url": "https://hogeveluwe.nl/plan-je-bezoek/activiteiten/hoge-veluwe-loop",
-      "bron_zin": "Alle afstanden voor volwassenen zijn volgeboekt.",
-      "waarde": "vol",
-      "zekerheid": "hoog"
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "onbekend",
+      "zekerheid": "laag"
     }
   }
 }
