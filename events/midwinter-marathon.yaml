@@ -1,0 +1,23 @@
+id: midwinter-marathon
+naam: "Midwinter Marathon"
+plaats: Apeldoorn
+provincie: Gelderland
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: []
+
+website: https://www.midwintermarathon.nl/
+inschrijfpagina: 
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: true
+notities: "Organisatie verwachtte Night Run en marathon op de eerste avond vol. Website via eigen gegevens (12-11-2026)."

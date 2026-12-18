@@ -1,0 +1,23 @@
+id: texeltrail
+naam: "TexelTrail"
+plaats: De Cocksdorp
+provincie: Noord-Holland
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: [15, 24, 42.2]
+
+website: http://www.texeltrail.nl/
+inschrijfpagina: 
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: false
+notities: "Kandidaat 'raakt snel vol', nog niet bevestigd. Op Texel. Website via hardlopen.nl (18-12-2026)."

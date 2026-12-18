@@ -1,0 +1,23 @@
+id: trcu-day-nighttrail
+naam: "TRCU Day & Nighttrail"
+plaats: Doorn
+provincie: Utrecht
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: [5, 10, 15]
+
+website: https://trcu.nl/day-nighttrail
+inschrijfpagina: https://inschrijven.nl/form/2027031350901-nl
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: false
+notities: "Kandidaat 'raakt snel vol', nog niet bevestigd. Op de Utrechtse Heuvelrug. Website via hardlopen.nl (18-12-2026)."

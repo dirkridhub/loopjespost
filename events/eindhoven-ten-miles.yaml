@@ -1,0 +1,23 @@
+id: eindhoven-ten-miles
+naam: "Eindhoven Ten Miles"
+plaats: Eindhoven
+provincie: Noord-Brabant
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: []
+
+website: https://eindhoventenmiles.nl/
+inschrijfpagina: 
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: false
+notities: "Kandidaat 'raakt snel vol', nog niet bevestigd. Website via hardlopen.nl (18-12-2026)."

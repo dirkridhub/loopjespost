@@ -1,0 +1,23 @@
+id: zandvoort-circuit-run
+naam: "Zandvoort Circuit Run"
+plaats: Zandvoort
+provincie: Noord-Holland
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: [4, 12, 16.1]
+
+website: https://www.zandvoortcircuitrun.nl/
+inschrijfpagina: https://www.zandvoortcircuitrun.nl/inschrijven
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: false
+notities: "Kandidaat 'raakt snel vol', nog niet bevestigd. Website via hardlopen.nl (18-12-2026)."

@@ -1,0 +1,23 @@
+id: utrecht-marathon
+naam: "Utrecht Marathon"
+plaats: Utrecht
+provincie: Utrecht
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: [10, 21.1, 42.2]
+
+website: https://utrechtmarathon.com/
+inschrijfpagina: https://utrechtmarathon.com/inschrijven/
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: true
+notities: "Vorige editie uitverkocht. Website via eigen gegevens (12-11-2026)."

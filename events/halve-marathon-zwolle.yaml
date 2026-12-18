@@ -1,0 +1,23 @@
+id: halve-marathon-zwolle
+naam: "Halve Marathon Zwolle"
+plaats: Zwolle
+provincie: Overijssel
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: [6.4, 21.1]
+
+website: https://halvemarathonzwolle.nl/
+inschrijfpagina: 
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: false
+notities: "Kandidaat 'raakt snel vol', nog niet bevestigd. Website via hardlopen.nl (18-12-2026)."

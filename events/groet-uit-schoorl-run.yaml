@@ -1,0 +1,23 @@
+id: groet-uit-schoorl-run
+naam: "Groet uit Schoorl Run"
+plaats: Schoorl
+provincie: Noord-Holland
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: [10, 21.1, 30]
+
+website: https://www.groetuitschoorlrun.nl/
+inschrijfpagina: https://www.groetuitschoorlrun.nl/inschrijven
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: true
+notities: "Losse startbewijzen voor 10, 21 en 30 km waren half oktober al weg. Website via eigen gegevens (12-11-2026)."

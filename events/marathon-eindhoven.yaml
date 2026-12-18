@@ -1,0 +1,23 @@
+id: marathon-eindhoven
+naam: "Marathon Eindhoven"
+plaats: Eindhoven
+provincie: Noord-Brabant
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: []
+
+website: https://www.marathoneindhoven.nl/
+inschrijfpagina: 
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: true
+notities: "In 2025 waren de hele en halve marathon in acht dagen vol. Website via eigen gegevens (12-11-2026)."

@@ -1,0 +1,23 @@
+id: damloop
+naam: "Dam tot Damloop"
+plaats: Amsterdam
+provincie: Noord-Holland
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: [16.1]
+
+website: https://www.damloop.nl/
+inschrijfpagina: 
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: true
+notities: "Vorige editie helemaal uitverkocht. Website via eigen gegevens (12-11-2026)."

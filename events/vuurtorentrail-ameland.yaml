@@ -1,0 +1,23 @@
+id: vuurtorentrail-ameland
+naam: "Vuurtorentrail Ameland"
+plaats: Hollum
+provincie: Friesland
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: []
+
+website: https://inschrijven.nl/form/2027031450088-nl
+inschrijfpagina: 
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: false
+notities: "Kandidaat 'raakt snel vol', nog niet bevestigd. Op Ameland. Eigen website nog niet gevonden; de monitor kijkt op het inschrijfformulier. Website via inschrijven.nl (18-12-2026)."

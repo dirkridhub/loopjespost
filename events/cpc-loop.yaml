@@ -1,0 +1,23 @@
+id: cpc-loop
+naam: "CPC Loop Den Haag"
+plaats: Den Haag
+provincie: Zuid-Holland
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: [5, 10, 21.1]
+
+website: https://nncpcloopdenhaag.nl/
+inschrijfpagina: https://nncpcloopdenhaag.nl/inschrijven/
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: true
+notities: "Vorig jaar was de halve marathon binnen twee uur vol. Website via eigen gegevens (12-11-2026)."

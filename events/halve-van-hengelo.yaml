@@ -1,0 +1,23 @@
+id: halve-van-hengelo
+naam: "Halve van Hengelo"
+plaats: Hengelo
+provincie: Overijssel
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: [5, 10, 15, 21.1]
+
+website: https://www.halvevanhengelo.nl/
+inschrijfpagina: https://www.halvevanhengelo.nl/inschrijven
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: false
+notities: "Kandidaat 'raakt snel vol', nog niet bevestigd. Website via hardlopen.nl (18-12-2026)."

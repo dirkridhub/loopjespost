@@ -1,0 +1,23 @@
+id: amsterdam-marathon
+naam: "Amsterdam Marathon"
+plaats: Amsterdam
+provincie: Noord-Holland
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: []
+
+website: https://www.tcsamsterdammarathon.nl/
+inschrijfpagina: https://www.tcsamsterdammarathon.nl/inschrijven
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: true
+notities: "Vorige editie: hele en halve marathon uitverkocht. Website via eigen gegevens (12-11-2026)."

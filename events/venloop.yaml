@@ -1,0 +1,23 @@
+id: venloop
+naam: "Venloop"
+plaats: Venlo
+provincie: Limburg
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: [5, 10, 21]
+
+website: https://www.venloop.nl/
+inschrijfpagina: https://venloop.nl/hardlopen/arrow-venloop/
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: false
+notities: "Kandidaat 'raakt snel vol', nog niet bevestigd. Website via hardlopen.nl (18-12-2026)."

@@ -1,0 +1,23 @@
+id: egmond-halve-marathon
+naam: "Egmond Halve Marathon"
+plaats: Egmond aan Zee
+provincie: Noord-Holland
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: [10.5, 21.1]
+
+website: https://www.egmondhalvemarathon.nl/
+inschrijfpagina: https://www.egmondhalvemarathon.nl/inschrijven
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: true
+notities: "Losse startbewijzen voor de halve waren binnen een maand weg. Website via eigen gegevens (12-11-2026)."

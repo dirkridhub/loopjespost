@@ -1,0 +1,23 @@
+id: maastricht-marathon
+naam: "Maastricht Marathon"
+plaats: Maastricht
+provincie: Limburg
+
+datum_loopje:                  # filled in by the monitor
+afstanden_km: []
+
+website: https://nl.maastrichtmarathon.com/
+inschrijfpagina: 
+
+inschrijving:
+  status:
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url:
+  zin:
+  gecontroleerd_op:
+
+verkoopt_vaak_uit: false
+notities: "Kandidaat 'raakt snel vol', nog niet bevestigd. Website via hardlopen.nl (18-12-2026)."
