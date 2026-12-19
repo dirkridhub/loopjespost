@@ -1,0 +1,30 @@
+{
+  "gecontroleerd_op": "2026-12-19",
+  "hash": "ea32ff9e33dd3b1e7d7ef2c0b3e2386f99ff30e167d31e7999eaac7de3629a41",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "https://www.marathoneindhoven.nl/",
+      "bron_zin": "Zaterdag 9 & zondag 10 oktober 2027",
+      "waarde": "2027-10-09",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "onbekend",
+      "zekerheid": "laag"
+    }
+  }
+}

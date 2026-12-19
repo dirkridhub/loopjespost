@@ -1,0 +1,30 @@
+{
+  "gecontroleerd_op": "2026-12-19",
+  "hash": "143869241b2ecb4ede8ee0e05315a8c190e3f1420f42a2fc50a66f9b1e96c93f",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "http://www.texeltrail.nl/",
+      "bron_zin": "TexelTrail 6 februari 2027",
+      "waarde": "2027-02-06",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "http://www.texeltrail.nl/",
+      "bron_zin": "Inschrijving gesloten 29 november 2026 Het maximaal aantal deelnemers was bereikt in 53 minuten.",
+      "waarde": "vol",
+      "zekerheid": "hoog"
+    }
+  }
+}

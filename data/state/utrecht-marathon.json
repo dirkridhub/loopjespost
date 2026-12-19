@@ -1,0 +1,30 @@
+{
+  "gecontroleerd_op": "2026-12-19",
+  "hash": "1dc51fa69beb268a00ff941ff709a32841ac24c77e30a236569e39e70afe3531",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "https://utrechtmarathon.com/",
+      "bron_zin": "ZONDAG 23 MEI 2027 Utrecht Science park Marathon",
+      "waarde": "2027-05-23",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "https://utrechtmarathon.com/",
+      "bron_zin": "De inschrijvingen voor de HiPRO Utrecht Marathon 2027 zijn officieel geopend!",
+      "waarde": "open",
+      "zekerheid": "hoog"
+    }
+  }
+}

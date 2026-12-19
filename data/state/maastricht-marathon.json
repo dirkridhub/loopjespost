@@ -1,0 +1,30 @@
+{
+  "gecontroleerd_op": "2026-12-19",
+  "hash": "c3c1140a25b971d224fed58ac5a29654124ce6952fdf037eb3f3cee11a3adeb2",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "https://nl.maastrichtmarathon.com/",
+      "bron_zin": "23 mei",
+      "waarde": "2027-05-23",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "https://nl.maastrichtmarathon.com/",
+      "bron_zin": "SORRY, ENTRY NOW CLOSED",
+      "waarde": "vol",
+      "zekerheid": "hoog"
+    }
+  }
+}

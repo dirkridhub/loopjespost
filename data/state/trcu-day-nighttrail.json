@@ -1,0 +1,30 @@
+{
+  "gecontroleerd_op": "2026-12-19",
+  "hash": "7360eb4ddfe2900d7a1a09a9e5b787f05afaa711a1b18a59eac9f209ba127417",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "https://trcu.nl/day-nighttrail",
+      "bron_zin": "TRCU Day & Night trail zaterdag 13 maart 2027",
+      "waarde": "2027-03-13",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "onbekend",
+      "zekerheid": "laag"
+    }
+  }
+}

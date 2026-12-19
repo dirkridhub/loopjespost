@@ -1,0 +1,30 @@
+{
+  "gecontroleerd_op": "2026-12-19",
+  "hash": "8f00c496590f7e30b5bd926a727ac471ec2acde1401e9c389a5ded6f92a5be2e",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "https://www.kikahilversumcityrun.nl/",
+      "bron_zin": "zondag 18 april 2027",
+      "waarde": "2027-04-18",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "https://www.kikahilversumcityrun.nl/",
+      "bron_zin": "De inschrijving is geopend",
+      "waarde": "open",
+      "zekerheid": "hoog"
+    }
+  }
+}

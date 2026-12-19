@@ -1,0 +1,30 @@
+{
+  "gecontroleerd_op": "2026-12-19",
+  "hash": "510756468cca952f0c51744810edbfcb6d4164e05f01519b3b2f40bc267e765b",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "https://bredasesingelloop.nl/",
+      "bron_zin": "De Amgen Singelloop Breda komt terug op zondag 4 april 2027.",
+      "waarde": "2027-04-04",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "https://bredasesingelloop.nl/",
+      "bron_zin": "De inschrijving is geopend.",
+      "waarde": "open",
+      "zekerheid": "hoog"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "gecontroleerd_op": "2026-12-19",
+  "hash": "1fba3767a569febd66ceee4b32cc68791d05dfbbef8f75721c7cc9cc72a13e02",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "https://www.damloop.nl/",
+      "bron_zin": "Op 19 & 20 september 2026 vieren we onze 40e verjaardag.",
+      "waarde": "2027-09-19",
+      "zekerheid": "middel"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "https://www.damloop.nl/",
+      "bron_zin": "De inschrijving voor de jubileumeditie is geopend!",
+      "waarde": "open",
+      "zekerheid": "middel"
+    }
+  }
+}

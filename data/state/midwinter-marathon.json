@@ -1,0 +1,30 @@
+{
+  "gecontroleerd_op": "2026-12-19",
+  "hash": "4799ae49ec4dd3841888bd966dc7acb65ee10f5fbdee4bf5488bead77a3de779",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "https://www.midwintermarathon.nl/",
+      "bron_zin": "In het weekend van 5, 6 en 7 februari 2027 organiseren we de 52ste editie.",
+      "waarde": "2027-02-05",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "https://www.midwintermarathon.nl/",
+      "bron_zin": "De inschrijving is gesloten, voor alle afstanden zijn de inschrijflimieten bereikt!",
+      "waarde": "vol",
+      "zekerheid": "hoog"
+    }
+  }
+}

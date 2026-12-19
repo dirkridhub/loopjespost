@@ -1,0 +1,30 @@
+{
+  "gecontroleerd_op": "2026-12-19",
+  "hash": "40e34dbfd3428e012f74672d0ed4c26d262e4dda0010ef02fe91401a2d9284ae",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "https://halvemarathonzwolle.nl/",
+      "bron_zin": "12 juni 2027 zijn we terug !",
+      "waarde": "2027-06-12",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "onbekend",
+      "zekerheid": "laag"
+    }
+  }
+}

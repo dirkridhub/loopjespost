@@ -1,0 +1,30 @@
+{
+  "gecontroleerd_op": "2026-12-19",
+  "hash": "af7f829c010e7e72b5ef3308a4b15e1e99de6f34a0cf1823cef596ca38c77d17",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "https://nachtvangroningen.nl/",
+      "bron_zin": "ZATERDAG 13 FEBRUARI 2027 Op zaterdag 13 februari staat de 25e editie van de Lagro Ebens Nacht van Groningen op de agenda!",
+      "waarde": "2027-02-13",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "https://nachtvangroningen.nl/",
+      "bron_zin": "10 Kilometer Meer info Uitverkocht! 10 Engelse Mijl Meer info Uitverkocht! HALVE Marathon Meer info Uitverkocht!",
+      "waarde": "vol",
+      "zekerheid": "hoog"
+    }
+  }
+}

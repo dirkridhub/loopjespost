@@ -1,0 +1,30 @@
+{
+  "gecontroleerd_op": "2026-12-19",
+  "hash": "53dec660b6d792571f9f7e7c887a3fc6086196587b5c2b91d8bfa4da4156efe6",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "https://www.halvevanhengelo.nl/",
+      "bron_zin": "maandag 2de paasdag, 29 maart 2027",
+      "waarde": "2027-03-29",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "https://www.halvevanhengelo.nl/inschrijven",
+      "bron_zin": "Doe ook mee en schrijf je nu in!",
+      "waarde": "open",
+      "zekerheid": "hoog"
+    }
+  }
+}
