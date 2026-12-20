@@ -140,6 +140,28 @@ Hoe je ziet wat er gebeurt:
 - `DATABASE_URL=... .venv/bin/python -m loopjespost.beheer`: aantal abonnees per loopje.
   Met `beheer verwijder iemand@voorbeeld.nl` verwijder je één adres (privacyverzoek).
 
+## Zo staat het nu ingericht (20 december 2026)
+
+Deel B en C zijn gedaan, met deze afwijkingen van de stappen hierboven:
+
+- Functie **aanmelden** (in plaats van `api`, Scaleway wil minstens 4 letters), handler `handler.api`, openbaar.
+  Adres: `https://loopseintjeu0hy7hlf-aanmelden.functions.fnc.fr-par.scw.cloud`.
+- Functie **verzend**, handler `handler.verzend`, privé, CRON `*/15 * * * *`.
+- Namen die met `SCW_` beginnen mogen niet bij een functie, dus de namespace gebruikt:
+
+  | Naam | Waarde | Geheim? |
+  |---|---|---|
+  | `POSTBODE` | `scaleway` | nee |
+  | `SCALEWAY_PROJECT_ID` | ID van project Loopseintje | nee |
+  | `SCALEWAY_APPLICATION_ID` | ID van application `loopseintje-script` | nee |
+  | `SCALEWAY_SECRET_KEY` | secret key van die application | ja |
+  | `DB_HOST` / `DB_NAME` | adres van de database / `loopseintje` | nee |
+  | `SITE_URL`, `API_URL`, `LOOPJES_URL`, `AFZENDER_EMAIL` | zie merk.yaml | nee |
+
+  `DATABASE_URL` is niet meer nodig: de code bouwt hem uit `DB_HOST` en de sleutel.
+- De verzendklok kijkt eerst in de lijst en maakt de database alleen wakker als er iets te versturen is
+  (en om 03:00 voor het opruimen). Zo blijft de database bijna altijd in slaap en kost hij bijna niets.
+
 ## C. Later: eigen domein en Scaleway als postbode
 
 1. Registreer loopseintje.nl en loopseintje.com.
