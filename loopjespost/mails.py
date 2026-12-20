@@ -55,9 +55,9 @@ def _footer(sleutel: str, loopje: dict | None) -> list:
     lines = []
     if loopje:
         lines.append(f"Je krijgt deze mail omdat je via {m['naam']} een seintje wilde voor {loopje['naam']}. "
-                     "Per loopje krijg je er twee: de dag ervoor en op de dag zelf.")
-        lines.append(("Geen mails meer over dit loopje", link("afmelden", s=sleutel, l=loopje["id"])))
-    lines.append(("Je loopjes bekijken of aanpassen", link("mijn", s=sleutel)))
+                     "Per loop krijg je er twee: de dag ervoor en op de dag zelf.")
+        lines.append(("Geen mails meer over deze loop", link("afmelden", s=sleutel, l=loopje["id"])))
+    lines.append(("Je lopen bekijken of aanpassen", link("mijn", s=sleutel)))
     lines.append(("Helemaal afmelden", link("afmelden", s=sleutel)))
     lines.append("Klopt er iets niet? Beantwoord deze mail, dan kijk ik ernaar.")
     return ["--"] + lines
@@ -73,12 +73,12 @@ def _unsubscribe_headers(sleutel: str) -> dict[str, str]:
 
 def bevestiging(email: str, code: str, loopjes: list[dict]) -> Mail:
     m = merk()
-    names = ", ".join(l["naam"] for l in loopjes) or "je loopjes"
+    names = ", ".join(l["naam"] for l in loopjes) or "je lopen"
     text, page = _render([
         "Hoi,",
         f"Iemand (hopelijk jij) wil via {m['naam']} een seintje krijgen voor: {names}.",
         ("Ja, dat klopt: bevestig mijn aanmelding", link("bevestig", c=code)),
-        "Per loopje krijg je twee mails: de dag voordat de inschrijving opent en op de dag zelf. Verder niets.",
+        "Per loop krijg je twee mails: de dag voordat de inschrijving opent en op de dag zelf. Verder niets.",
         "Was jij dit niet? Dan hoef je niets te doen. Zonder klik bewaren we je adres niet langer dan 7 dagen.",
         f"Groet,\n{m['naam']}",
     ])

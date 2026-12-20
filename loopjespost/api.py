@@ -143,7 +143,7 @@ def aanmelden(form: dict) -> dict:
     known = {l["id"]: l for l in _lijst()["loopjes"]}
     chosen = [i for i in dict.fromkeys(form.get("loopjes") or []) if i in known][:50]
     if not chosen:
-        return _json(400, {"ok": False, "bericht": "Kies minstens één loopje."})
+        return _json(400, {"ok": False, "bericht": "Kies minstens één loop."})
     try:
         abonnee, send = _boek().aanmelden(email, chosen, _now())
     except OngeldigAdres:
@@ -170,9 +170,9 @@ def bevestig(code: str) -> dict:
     items = "".join(f"<li>{html.escape(n)}</li>" for n in _names(abonnee["loopjes"]))
     return _page("Gelukt, je bent aangemeld", f"""
 <p>Je krijgt een seintje voor:</p><ul>{items}</ul>
-<p>Per loopje twee mails: de dag voordat de inschrijving opent en op de dag zelf.</p>
+<p>Per loop twee mails: de dag voordat de inschrijving opent en op de dag zelf.</p>
 <p class="klein">Tip: zet {html.escape(merk()['afzender_email'])} in je contacten, dan komen de mails niet in de spam.</p>
-<p><a href="{html.escape(mails.link('mijn', s=abonnee['sleutel']))}">Meer loopjes kiezen of iets aanpassen</a></p>""")
+<p><a href="{html.escape(mails.link('mijn', s=abonnee['sleutel']))}">Meer lopen kiezen of iets aanpassen</a></p>""")
 
 
 def afmelden(sleutel: str, loopje: str, post: bool, form: dict) -> dict:
@@ -189,10 +189,10 @@ def afmelden(sleutel: str, loopje: str, post: bool, form: dict) -> dict:
     if not ok:
         return _page("Al afgemeld", "<p>We hebben dit adres niet (meer). Je krijgt geen mails van ons.</p>")
     if loopje:
-        return _page("Afgemeld voor dit loopje", f"""
+        return _page("Afgemeld voor deze loop", f"""
 <p>Je krijgt geen mails meer over {html.escape(_names([loopje])[0])}.</p>
-<p><a href="{html.escape(mails.link('mijn', s=sleutel))}">Je andere loopjes bekijken</a></p>""")
-    return _page("Je bent afgemeld", "<p>Je adres en je loopjes zijn verwijderd. Je krijgt geen mails meer van ons.</p>")
+<p><a href="{html.escape(mails.link('mijn', s=sleutel))}">Je andere lopen bekijken</a></p>""")
+    return _page("Je bent afgemeld", "<p>Je adres en je lopen zijn verwijderd. Je krijgt geen mails meer van ons.</p>")
 
 
 def mijn(sleutel: str, form: dict | None) -> dict:
@@ -215,7 +215,7 @@ def mijn(sleutel: str, form: dict | None) -> dict:
         rows.append(f'<label><input type="checkbox" name="loopjes" value="{html.escape(l["id"])}"'
                     f'{" checked" if followed else ""}> {html.escape(l["naam"])}{when}</label>')
     note = "<p><strong>Opgeslagen.</strong></p>" if saved else ""
-    return _page("Jouw loopjes", f"""{note}
+    return _page("Jouw lopen", f"""{note}
 <form method="post">{''.join(rows)}<p><button type="submit">Opslaan</button></p></form>
-<p class="klein">Uitvinken = geen mails meer over dat loopje.
+<p class="klein">Uitvinken = geen mails meer over die loop.
 <a href="{html.escape(mails.link('afmelden', s=sleutel))}">Helemaal afmelden</a></p>""")

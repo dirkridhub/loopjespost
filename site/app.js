@@ -5,7 +5,7 @@
   var MNDL=["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
   var MKORT=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
   var DAG=["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
-  var KORT=6;      // zoveel loopjes per groep laten we eerst zien
+  var KORT=6;      // zoveel lopen per groep laten we eerst zien
   var KM={vijf:function(k){return k<=7.5;},tien:function(k){return k>7.5&&k<13;},vijftien:function(k){return k>=13&&k<20.5;},
           halve:function(k){return k>=20.5&&k<22.5;},hele:function(k){return k>=22.5;}};
   var SEIZOEN={winter:[12,1,2],voorjaar:[3,4,5],zomer:[6,7,8],najaar:[9,10,11]};
@@ -153,7 +153,7 @@
     [].forEach.call($("fSeizoen").children,function(b){b.setAttribute("aria-pressed",String(F.seizoen.indexOf(b.getAttribute("data-seizoen"))>=0));});
     $("rWaar").hidden=!P;
     if(P){
-      $("lWaar").textContent="Loopjes bij "+P.naam+(KANDIDATEN.length>1?" ("+P.prov+")":"");
+      $("lWaar").textContent="Lopen bij "+P.naam+(KANDIDATEN.length>1?" ("+P.prov+")":"");
       [].forEach.call($("fStraal").children,function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-straal")===F.straal));});
       $("fKies").hidden=KANDIDATEN.length<2;
       $("fKies").innerHTML=KANDIDATEN.length<2?"":KANDIDATEN.map(function(w,i){
@@ -167,7 +167,7 @@
     if(done){
       h+="<h3>Bijna klaar. Kijk in je mail.</h3><p>"+esc(doneMsg)+"</p><p>Daarna krijg je een mail zodra de inschrijving opent van:</p><ul class=\"chosen\">";
       doneList.forEach(function(i){h+="<li><span>"+esc(byId(i).name)+"</span></li>";});
-      h+='</ul><p class="fine">Geen mail gezien? Kijk ook even in je spam.</p><button class="textbtn" type="button" id="back">Nog meer loopjes kiezen</button>';
+      h+='</ul><p class="fine">Geen mail gezien? Kijk ook even in je spam.</p><button class="textbtn" type="button" id="back">Nog meer lopen kiezen</button>';
     }else if(!list.length){
       h+="<h3>Waar mag de mail naartoe?</h3><p>Je hebt nog geen loop aangevinkt. Kies er hierboven minstens één, dan kun je hier je e-mailadres invullen.</p>";
     }else{
@@ -188,7 +188,7 @@
     var n=ids().length,show=n>0&&!joinVisible&&!done;
     $("bar").hidden=!show;
     document.body.classList.toggle("hasbar",show);
-    $("barTxt").textContent=n+(n===1?" loop gekozen":" loopjes gekozen");
+    $("barTxt").textContent=n+(n===1?" loop gekozen":" lopen gekozen");
   }
   function renderAll(){renderFilters();renderGroups();renderJoin();renderBar();}
   function refilter(){renderFilters();renderGroups();}

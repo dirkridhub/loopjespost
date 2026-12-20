@@ -29,7 +29,7 @@
     <section class="hero">
       <h1>Krijg een mail <u>zodra de inschrijving</u> van jouw loop <u>opent</u>.</h1>
       <p class="lead">Gratis. Maximaal twee mails per loop, meer niet.</p>
-      <button class="go" id="go" type="button">Kies de loopjes waarvoor je een mail wilt</button>
+      <button class="go" id="go" type="button">Kies de lopen waarvoor je een mail wilt</button>
     </section>
   </div>
 </div>
@@ -46,7 +46,7 @@
     <p>Je mist nog steeds dat ene bericht waar het om ging: de inschrijving.</p>
     <p>Dat overkwam mij net iets te vaak.</p>
     <p>Daarom heb ik {{naam}} gemaakt. Het doet precies één ding: je op tijd een seintje geven. <mark>Per loop krijg je twee mails: de dag voordat de inschrijving opent, en op het moment dat hij opent.</mark> Geen eindeloze mails, 100% spamvrij.</p>
-    <p>Kies hieronder je loopjes en mis nooit meer een inschrijving.</p>
+    <p>Kies hieronder je lopen en mis nooit meer een inschrijving.</p>
     <div class="signed">
       <div class="face"><img src="dirk.jpg?v={{v}}" alt="Foto van {{eigenaar}}" width="240" height="240"></div>
       <div><span class="sig">{{eigenaar}}</span><small>{{eigenaar}}, hardloper uit Oosterbeek die iets te vaak misgreep</small></div>
@@ -56,12 +56,15 @@
   <section class="sec">
     <h2>Hoe werkt het?</h2>
     <ol class="steps">
-      <li><span class="n">1</span><span>Je vinkt de loopjes aan die je niet wilt missen.</span></li>
+      <li><span class="n">1</span><span>Je vinkt de lopen aan die je niet wilt missen.</span></li>
       <li><span class="n">2</span><span>Je vult je e-mailadres in en klikt op de link in de mail om je seintje te bevestigen.</span></li>
       <li><span class="n">3</span><span>Je krijgt een mail de dag van tevoren, en een mail als de inschrijving opent.</span></li>
     </ol>
 
-    <h3 class="sub">Dit zijn de enige twee mails die je krijgt</h3>
+  </section>
+
+  <section class="sec band wit">
+    <h2>Dit zijn de enige twee mails die je krijgt</h2>
     <p class="subintro">Zo zien ze eruit, met de Posbankloop als voorbeeld. Kort en duidelijk: wanneer de inschrijving opent en waar je je inschrijft.</p>
     <div class="mails">
       <div>
@@ -91,15 +94,17 @@
         </div>
       </div>
     </div>
-    <p class="subintro">Weet de organisatie het tijdstip, dan komt mail 2 een uur van tevoren. Opent de inschrijving midden in de nacht, dan krijg je hem de avond ervoor.</p>
 
-    <h3 class="sub">Herken je dit?</h3>
+  </section>
+
+  <section class="sec band zacht">
+    <h2>Herken je dit?</h2>
     <ul class="nots">
       <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M5 6l20 19M25 5L6 25"/></svg><span>Je wilde alleen weten wanneer de inschrijving opent. Je kreeg een nieuwsbrief met kortingscodes voor energiegels.</span></li>
       <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M5 6l20 19M25 5L6 25"/></svg><span>Je loopmaatje vraagt "Heb jij je al ingeschreven?" en jij wist niet eens dat het al kon.</span></li>
       <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M5 6l20 19M25 5L6 25"/></svg><span>Je opent de site om je in te schrijven en ziet alleen nog "Uitverkocht. Zet je op de wachtlijst."</span></li>
     </ul>
-    <p class="belofte"><span class="hand">Ik beloof je: bij mij krijg je alleen waar je om vroeg.</span> Geen nieuwsbrief, geen account, geen partners. Ik geef je adres aan niemand. Twee mails per loop, en daarna hoor je niets meer van me.</p>
+    <p class="belofte"><span class="hand">Ik beloof: je krijgt alleen waar je om vroeg.</span> Weg met de eindeloze mails en spam. Je hoeft ook geen accounts aan te maken en ik deel je e-mailadres met niemand. Je krijgt enkel de twee mails per loop, daarna hoor je niets meer van me.</p>
   </section>
 
   <section class="sec" id="loopjes">
@@ -155,7 +160,7 @@
     <div class="join" id="aanmelden" aria-live="polite"></div>
   </section>
 
-  <section class="sec">
+  <section class="sec band wit">
     <h2>Vragen die je misschien hebt</h2>
     <div class="faq">
       <div>
@@ -176,7 +181,7 @@
       </div>
       <div>
         <h3>Mijn loop staat er niet bij</h3>
-        <p>Dat kan, ik begin met de loopjes die ik zelf ken. <a class="streep" href="mailto:{{contact_email}}?subject=Loop%20toevoegen%3A%20&amp;body=Hoi%20{{eigenaar}}%2C%0A%0ADeze%20loop%20mis%20ik%20op%20{{naam}}%3A%0A%0ANaam%20van%20de%20loop%3A%0APlaats%3A%0AWebsite%3A%0ADatum%20van%20de%20loop%20%28als%20je%20die%20weet%29%3A%0A%0AGroet%2C%0A">Mail me welke loop je mist</a>, dan zet ik hem erbij.</p>
+        <p>Dat kan, ik begin met de lopen die ik zelf ken. <a class="streep" href="mailto:{{contact_email}}?subject=Loop%20toevoegen%3A%20&amp;body=Hoi%20{{eigenaar}}%2C%0A%0ADeze%20loop%20mis%20ik%20op%20{{naam}}%3A%0A%0ANaam%20van%20de%20loop%3A%0APlaats%3A%0AWebsite%3A%0ADatum%20van%20de%20loop%20%28als%20je%20die%20weet%29%3A%0A%0AGroet%2C%0A">Mail me welke loop je mist</a>, dan zet ik hem erbij.</p>
       </div>
     </div>
   </section>
@@ -194,6 +199,14 @@
   </footer>
 </div>
 
+<nav class="menu" id="renner" aria-label="Menu">
+  <a class="menulogo" href="#" aria-label="{{naam}}, naar boven">
+    <span class="loper"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1E1A12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path class="been-a" d="M25 40 15 50l-8-3-1 7" fill="none"/><path class="been-v" d="M41 38l8 8-3 10h8" fill="none"/><g class="lijf"><g transform="rotate(-8 32 23)"><rect x="10" y="8" width="44" height="31" rx="5" fill="#FFD21F"/><path d="M12.5 11.5 32 26l19.5-14.5" fill="none"/></g></g></g></svg></span>
+    <span class="menunaam">{{naam}}</span>
+  </a>
+  <a class="menuknop" href="#loopjes">Kies je lopen</a>
+</nav>
+
 <div class="bar" id="bar" hidden>
   <span id="barTxt"></span>
   <button id="barBtn" type="button">Verder: vul je e-mailadres in</button>
@@ -201,5 +214,6 @@
 
 <script>var API="{{api_url}}",RACES={{races_json}};</script>
 <script src="app.js?v={{v}}"></script>
+<script src="renner.js?v={{v}}"></script>
 </body>
 </html>

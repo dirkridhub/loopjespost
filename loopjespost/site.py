@@ -104,10 +104,10 @@ def bouw(root: Path = ROOT, out: Path | None = None, nu: dt.datetime | None = No
     src = root / "site"
     # A new version number whenever the script or style changes, so browsers never mix an old
     # cached app.js with a new page (that left the race list empty once).
-    values["v"] = hashlib.sha256((src / "app.js").read_bytes() + (src / "stijl.css").read_bytes() + (src / "dirk.jpg").read_bytes()).hexdigest()[:10]
+    values["v"] = hashlib.sha256((src / "app.js").read_bytes() + (src / "renner.js").read_bytes() + (src / "stijl.css").read_bytes() + (src / "dirk.jpg").read_bytes()).hexdigest()[:10]
     for name in ("index.html", "privacy.html", "manifest.webmanifest"):
         (out / name).write_text(_fill((src / name).read_text(encoding="utf-8"), values), encoding="utf-8")
-    for name in ("stijl.css", "app.js", "dirk.jpg", "woonplaatsen.json"):
+    for name in ("stijl.css", "app.js", "renner.js", "dirk.jpg", "woonplaatsen.json"):
         shutil.copy(src / name, out / name)
     shutil.copytree(src / "logo", out / "logo", dirs_exist_ok=True)
     return out

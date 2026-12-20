@@ -32,7 +32,7 @@ def ronde(
     gemaakt = dt.datetime.fromisoformat(lijst["gemaakt_op"])
     if nu - gemaakt > dt.timedelta(hours=36) and boek.eerste_keer(f"oude-lijst:{nu.date()}", nu):
         # Silence must stand out: the monitor or the site build has stopped.
-        postbode.stuur(mails.melding("De loopjeslijst is niet bijgewerkt", [
+        postbode.stuur(mails.melding("De lijst met lopen is niet bijgewerkt", [
             f"loopjes.json is gemaakt op {gemaakt.astimezone(TZ):%d-%m %H:%M}, meer dan 36 uur geleden.",
             "Kijk op GitHub bij Actions of de dagelijkse controle en het bouwen van de site nog lopen.",
             "Mails gaan wel door: vlak voor elke mail controleren we de site van de organisator opnieuw.",

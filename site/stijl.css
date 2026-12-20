@@ -207,3 +207,34 @@ footer p{color:var(--muted);font-size:.92rem;max-width:64ch;margin:14px auto 0}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .streep{font-weight:700;color:inherit;text-decoration:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 40 6, 90 15, 130 9 S 185 8, 197 11' fill='none' stroke='%23EDB200' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/100% .45em no-repeat;padding-bottom:.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .streep:hover{background-size:100% .65em}
+
+/* Secties: om en om een eigen achtergrond, over de hele breedte */
+.band{position:relative;padding:72px 0 76px;margin-top:84px;box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);background:var(--band)}
+.band.wit{--band:var(--surface)}
+.band.zacht{--band:var(--sun-pale)}
+.band + .band{margin-top:0}
+.band + .sec:not(.band){padding-top:84px}
+.band > .subintro:first-of-type{margin-top:14px}
+.org{margin-top:0}
+.band + .org{margin-top:84px}
+/* Stappen naast elkaar op een breed scherm */
+@media (min-width:760px){
+  .steps{max-width:none;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center}
+  .steps li{grid-template-columns:1fr;justify-items:center;gap:12px;align-items:start}
+}
+/* Geen blauw meer: alles geel en donker */
+.nots svg{color:var(--ink)}
+.mailcard .bd u{text-decoration-color:var(--sun-deep);color:inherit}
+
+/* Menu dat bovenaan blijft staan, met een rennend logo (zie renner.js) */
+.menu{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(16px,calc((100vw - 780px)/2 + 22px));background:rgba(255,252,240,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line);transform:translateY(-110%);transition:transform .3s}
+.menu.aan{transform:none}
+.menulogo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.menu .loper{width:36px;height:36px;display:block}
+.menu .loper svg{width:100%;height:100%;display:block;overflow:visible}
+.menunaam{font-family:var(--display);font-weight:800;font-size:1.2rem}
+.menuknop{font-weight:700;font-size:.95rem;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:999px;padding:7px 16px}
+@media (prefers-reduced-motion:reduce){.menu{transition:none}}
+@media print{.menu{display:none}}
+
+#loopjes,#organisator,#aanmelden{scroll-margin-top:70px}
