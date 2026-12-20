@@ -1,10 +1,10 @@
 {
-  "gecontroleerd_op": "2026-12-19",
-  "hash": "ef843bd5eb9f53ee80f63c4daf01d01a1e9423b6bd1dec30b7d3577042bfa427",
+  "gecontroleerd_op": "2026-12-20",
+  "hash": "608e84fdb61b419d9a0f0cf30dd23c37a364327aac45adb9b419d4e43525274b",
   "status": {
     "datum_loopje": {
       "bron_url": "https://derdekerstdagloop.nl/",
-      "bron_zin": "Op zondag 27 december 2026 organiseert atletiekvereniging Ciko'66 Physique Derde Kerstdagloop",
+      "bron_zin": "Op zondag 27 december 2026 organiseert atletiekvereniging Ciko'66",
       "waarde": "2026-12-27",
       "zekerheid": "hoog"
     },
@@ -22,10 +22,9 @@
     },
     "inschrijving_status": {
       "bron_url": "https://derdekerstdagloop.nl/",
-      "bron_zin": "Het inschrijfformulier is geopend.",
-      "waarde": "open",
+      "bron_zin": "HELAAS: HET MAXIMAAL AANTAL DEELNEMERS IS BEREIKT",
+      "waarde": "vol",
       "zekerheid": "hoog"
     }
-  },
-  "wacht_op_controle": "https://github.com/dirkridhub/loopjespost/issues/14"
+  }
 }

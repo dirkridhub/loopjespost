@@ -1,5 +1,30 @@
 {
-  "gecontroleerd_op": "2026-12-19",
-  "hash": "cd7b67571a880d903851ef1447d993f7158d5eec93eb23c5b38bb2abb5864557",
-  "wacht_op_controle": "https://github.com/dirkridhub/loopjespost/issues/17"
+  "gecontroleerd_op": "2026-12-20",
+  "hash": "a5c312861ebb49417c18040775ae6c14241110467b97029a3617b277d6e40100",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "https://www.tcsamsterdammarathon.nl/",
+      "bron_zin": "30 & 31 oktober 2027",
+      "waarde": "2027-10-30",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "https://www.tcsamsterdammarathon.nl/",
+      "bron_zin": "Inschrijving op zaterdag 19 december van start",
+      "waarde": "2026-12-19",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "https://www.tcsamsterdammarathon.nl/",
+      "bron_zin": "Register now",
+      "waarde": "open",
+      "zekerheid": "hoog"
+    }
+  }
 }

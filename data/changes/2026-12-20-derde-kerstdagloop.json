@@ -1,0 +1,16 @@
+[
+  {
+    "datum": "2026-12-20",
+    "loopje": "derde-kerstdagloop",
+    "naam": "Derde Kerstdagloop",
+    "wijzigingen": [
+      {
+        "bron_url": "https://derdekerstdagloop.nl/",
+        "bron_zin": "HELAAS: HET MAXIMAAL AANTAL DEELNEMERS IS BEREIKT",
+        "nieuw": "vol",
+        "oud": "open",
+        "veld": "inschrijving_status"
+      }
+    ]
+  }
+]
