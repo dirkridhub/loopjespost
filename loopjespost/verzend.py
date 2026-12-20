@@ -14,7 +14,7 @@ import sys
 from typing import Callable
 
 from . import mails
-from .adresboek import Adresboek, verbind
+from .adresboek import Adresboek, database_url, verbind
 from .controle import laatste_check
 from .loopjes import TZ, aan_de_beurt, afgelopen, lees_lijst
 from .postbode import Postbode, uit_omgeving
@@ -77,12 +77,28 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def database_nodig(lijst: dict, nu: dt.datetime) -> bool:
+    """Only wake the address book when there is something to do.
+
+    The Scaleway database costs money for 5 minutes after every visit, so a visit every
+    quarter would keep it awake all day. It is needed when a mail is due, when the list
+    is stale (to warn Dirk), and once a day for tidying up (the 03:00 round).
+    """
+    if nu.astimezone(TZ).hour == 3 and nu.astimezone(TZ).minute < 15:
+        return True
+    if nu - dt.datetime.fromisoformat(lijst["gemaakt_op"]) > dt.timedelta(hours=36):
+        return True
+    return any(aan_de_beurt(loopje, nu) for loopje in lijst["loopjes"])
+
+
 def ronde_uit_omgeving(nu: dt.datetime) -> dict:
     from .fetch import Fetcher
 
-    boek = verbind(os.environ.get("DATABASE_URL", "sqlite:///lokaal/adresboek.db"))
-    boek.maak_tabellen()
     lijst = lees_lijst(os.environ.get("LOOPJES_URL", "public/loopjes.json"))
+    if not database_nodig(lijst, nu):
+        return {"verzonden": 0, "overgeslagen": "niets aan de beurt"}
+    boek = verbind(database_url())
+    boek.maak_tabellen()
     return ronde(lijst, boek, uit_omgeving(), nu, Fetcher().get)
 
 
