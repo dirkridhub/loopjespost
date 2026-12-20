@@ -225,3 +225,27 @@ def test_site_builds_with_brand_and_races(tmp_path):
     assert "{{" not in (out / "privacy.html").read_text(encoding="utf-8")
     data = json.loads((out / "loopjes.json").read_text(encoding="utf-8"))
     assert {"posbankloop", "stuwwalloop"} <= {l["id"] for l in data["loopjes"]}
+
+
+def test_database_url_uit_losse_scaleway_variabelen(monkeypatch):
+    from loopjespost.adresboek import database_url
+
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.delenv("DB_HOST", raising=False)
+    assert database_url() == "sqlite:///lokaal/adresboek.db"
+    monkeypatch.setenv("DB_HOST", "abc.pg.sdb.fr-par.scw.cloud")
+    monkeypatch.setenv("SCALEWAY_APPLICATION_ID", "app-id")
+    monkeypatch.setenv("SCW_SECRET_KEY", "sl/eutel")  # SCW_ works too
+    assert database_url() == "postgres://app-id:sl%2Feutel@abc.pg.sdb.fr-par.scw.cloud:5432/loopseintje?sslmode=require"
+    monkeypatch.setenv("DATABASE_URL", "sqlite:///x.db")
+    assert database_url() == "sqlite:///x.db"
+
+
+def test_round_only_wakes_the_database_when_needed():
+    from loopjespost.verzend import database_nodig
+
+    l = lijst(race())
+    assert not database_nodig(l, at("2026-12-31T12:00"))       # nothing due: database stays asleep
+    assert database_nodig(l, at("2026-12-31T19:05"))           # mail the evening before
+    assert database_nodig(l, at("2026-12-31T03:05"))           # daily tidy-up round
+    assert database_nodig(lijst(race(), made="2026-12-29T03:30"), at("2026-12-31T12:00"))  # stale list
