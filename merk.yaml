@@ -5,17 +5,17 @@
 naam: Loopseintje
 slogan: Een seintje als de inschrijving opent. Twee mails per loop, verder niets.
 
-# Waar de aanmeldpagina staat. Tot loopseintje.nl naar de site wijst: het GitHub Pages-adres.
-site_url: https://dirkridhub.github.io/loopjespost
+# Waar de aanmeldpagina staat.
+site_url: https://loopseintje.nl
 
 # Waar het aanmeldscript bij Scaleway bereikbaar is. Na het online zetten van de functie
 # zie je dit adres in de Scaleway-console (eindigt op .functions.fnc.fr-par.scw.cloud).
-api_url: http://localhost:8000/api
+api_url: https://loopseintjeu0hy7hlf-aanmelden.functions.fnc.fr-par.scw.cloud
 
 # Afzender van de mails. Met Gmail als postbode moet dit je eigen gmail-adres zijn;
 # met Scaleway een adres op het gecontroleerde (sub)domein, bijvoorbeeld seintje@post.loopseintje.nl.
 afzender_naam: Loopseintje
-afzender_email: seintje@example.com
+afzender_email: seintje@post.loopseintje.nl
 
 # Hier lezen mensen antwoorden en privacyvragen. Een adres waar jij echt leest.
 contact_email: dirk@loopseintje.nl
