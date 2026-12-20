@@ -9,12 +9,12 @@ import json
 import os
 import sys
 
-from .adresboek import verbind
+from .adresboek import database_url, verbind
 
 
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    boek = verbind(os.environ.get("DATABASE_URL", "sqlite:///lokaal/adresboek.db"))
+    boek = verbind(database_url())
     boek.maak_tabellen()
     if argv[:1] == ["verwijder"] and len(argv) == 2:
         print("Verwijderd." if boek.verwijder_adres(argv[1]) else "Dit adres staat er niet in.")
