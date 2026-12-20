@@ -16,7 +16,7 @@ import time
 from urllib.parse import parse_qs, urlparse
 
 from . import mails
-from .adresboek import OngeldigAdres, TeDruk, verbind
+from .adresboek import OngeldigAdres, TeDruk, database_url, verbind
 from .loopjes import TZ, kan_volgen, lees_lijst
 from .merk import merk
 from .postbode import uit_omgeving
@@ -34,7 +34,7 @@ def _lijst() -> dict:
 
 def _boek():
     if "boek" not in _cache:
-        boek = verbind(os.environ.get("DATABASE_URL", "sqlite:///lokaal/adresboek.db"))
+        boek = verbind(database_url())
         boek.maak_tabellen()
         _cache["boek"] = boek
     return _cache["boek"]
