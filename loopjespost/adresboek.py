@@ -6,11 +6,12 @@ The SQL is kept plain so it runs on both.
 from __future__ import annotations
 
 import datetime as dt
+import os
 import re
 import secrets
 import sqlite3
 import ssl
-from urllib.parse import unquote, urlparse
+from urllib.parse import quote, unquote, urlparse
 
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 CONFIRM_DAYS = 7               # unconfirmed sign-ups are removed after this (privacy advice)
@@ -66,6 +67,33 @@ def normaliseer(email: str) -> str:
     if len(email) > 254 or not EMAIL.match(email):
         raise OngeldigAdres(email)
     return email
+
+
+def scaleway(naam: str) -> str:
+    """SCALEWAY_<naam>, or SCW_<naam> (the name the Scaleway tools use locally)."""
+    waarde = os.environ.get(f"SCALEWAY_{naam}") or os.environ.get(f"SCW_{naam}")
+    if not waarde:
+        raise KeyError(f"SCALEWAY_{naam} ontbreekt")
+    return waarde
+
+
+def database_url(standaard: str = "sqlite:///lokaal/adresboek.db") -> str:
+    """Where the address book is.
+
+    DATABASE_URL if set. Otherwise, at Scaleway, built from DB_HOST (the database address),
+    SCALEWAY_APPLICATION_ID and SCALEWAY_SECRET_KEY, so the secret key only has to be entered once.
+    (Scaleway reserves names starting with SCW_ in functions; SCW_* still works locally.)
+    Without either: the local test file.
+    """
+    if os.environ.get("DATABASE_URL"):
+        return os.environ["DATABASE_URL"]
+    host = os.environ.get("DB_HOST")
+    if host:
+        gebruiker = quote(scaleway("APPLICATION_ID"), safe="")
+        sleutel = quote(scaleway("SECRET_KEY"), safe="")
+        naam = os.environ.get("DB_NAME", "loopseintje")
+        return f"postgres://{gebruiker}:{sleutel}@{host}:5432/{naam}?sslmode=require"
+    return standaard
 
 
 def verbind(database_url: str):
