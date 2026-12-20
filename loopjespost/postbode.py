@@ -97,8 +97,10 @@ def _message(mail: Mail) -> EmailMessage:
 def uit_omgeving() -> Postbode:
     kind = os.environ.get("POSTBODE", "map")
     if kind == "scaleway":
-        return ScalewayPostbode(os.environ["SCW_SECRET_KEY"], os.environ["SCW_PROJECT_ID"],
-                                os.environ.get("SCW_REGION", "fr-par"))
+        from .adresboek import scaleway
+
+        return ScalewayPostbode(scaleway("SECRET_KEY"), scaleway("PROJECT_ID"),
+                                os.environ.get("SCALEWAY_REGION", "fr-par"))
     if kind == "smtp":
         return SmtpPostbode(os.environ.get("SMTP_HOST", "smtp.gmail.com"), int(os.environ.get("SMTP_PORT", "587")),
                             os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"])
