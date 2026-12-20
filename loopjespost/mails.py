@@ -111,18 +111,33 @@ def seintje(email: str, sleutel: str, loopje: dict, soort: str, deadline: dt.dat
     start, when = _when(loopje, soort)
     subject = f"{start} opent de inschrijving van {loopje['naam']}"
     url = loopje.get("inschrijfpagina") or loopje.get("website")
-    paragraphs = ["Hoi,", f"De inschrijving van {loopje['naam']} opent {when}."]
-    if loopje.get("datum_loopje"):
-        paragraphs.append(f"Het loopje zelf is op {datum(dt.date.fromisoformat(loopje['datum_loopje']))}"
-                          + (f" in {loopje['plaats']}." if loopje.get("plaats") else "."))
-    if loopje.get("verkoopt_vaak_uit"):
-        paragraphs.append("Let op: dit loopje is vaak snel vol. Zorg dat je op tijd bent.")
+    naam = loopje["naam"]
     if soort == VOORAF:
-        paragraphs.append("Tip: zet nu een wekker of herinnering. Op de dag zelf krijg je nog een seintje.")
-    paragraphs.append((f"Naar de inschrijving van {loopje['naam']}", url))
+        paragraphs = ["Hoi,", f"De inschrijving van {naam} opent {when}."]
+        if loopje.get("verkoopt_vaak_uit"):
+            paragraphs.append("Deze loop raakt vaak snel vol.")
+        if loopje.get("opent_tijd") and opening(loopje).hour < 8:
+            next_mail = "Morgenavond krijg je van mij nog één mail met de link."
+        elif loopje.get("opent_tijd"):
+            next_mail = "Morgen krijg je van mij een uur van tevoren nog één mail met de link."
+        else:
+            next_mail = "Morgenochtend krijg je van mij nog één mail met de link."
+        paragraphs.append(f"Zet nu een wekker, dan hoef je er morgen niet meer aan te denken. {next_mail}")
+        paragraphs.append((f"Alvast de inschrijving van {naam} bekijken", url))
+    else:
+        paragraphs = ["Hoi,", f"De inschrijving van {naam} opent {when}. Hier schrijf je je in:",
+                      (f"Schrijf je in voor {naam}", url)]
+        if loopje.get("verkoopt_vaak_uit"):
+            paragraphs.append("Wees er snel bij, want deze loop raakt vaak vol.")
     if loopje.get("bron_zin") and not loopje.get("handmatig"):
-        paragraphs.append(f"Bron: de site van de organisator zegt \"{loopje['bron_zin']}\"")
-    paragraphs.append(f"Succes!\n{m['naam']}")
+        paragraphs.append(f"Zo staat het op de site van de organisator: \"{loopje['bron_zin']}\"")
+    if soort == VOORAF:
+        paragraphs.append(f"Tot morgen,\n{m['eigenaar']}")
+    else:
+        race = ""
+        if loopje.get("datum_loopje"):
+            race = f" op {datum(dt.date.fromisoformat(loopje['datum_loopje']))}"
+        paragraphs.append(f"Dit was mijn laatste mail over {naam}. Succes, en een fijne loop{race}!\n{m['eigenaar']}")
     text, page = _render(paragraphs + _footer(sleutel, loopje))
     return Mail(to=email, subject=subject, text=text, html=page,
                 headers=_unsubscribe_headers(sleutel), send_before=deadline)

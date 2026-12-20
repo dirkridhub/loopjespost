@@ -67,18 +67,20 @@ def _page(title: str, body_html: str, status: int = 200) -> dict:
     m = merk()
     page = f"""<!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>{html.escape(title)} - {html.escape(m['naam'])}</title>
+<meta name="robots" content="noindex"><link rel="icon" href="{html.escape(m['site_url'])}/logo/loopseintje-favicon.svg" type="image/svg+xml"><title>{html.escape(title)} - {html.escape(m['naam'])}</title>
 <style>
-body{{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:560px;margin:40px auto;padding:0 20px;
-line-height:1.5;color:#1d1d1f;background:#fafaf7}}
-h1{{font-size:1.6rem}} a{{color:#0b6e4f}} .logo{{font-weight:700;color:#0b6e4f;text-decoration:none}}
-button{{font-size:1rem;padding:12px 20px;border:0;border-radius:8px;background:#0b6e4f;color:#fff;cursor:pointer}}
-label{{display:block;padding:8px 0;border-bottom:1px solid #eee}} .klein{{color:#666;font-size:.9rem}}
+body{{font-family:Figtree,"Segoe UI","Helvetica Neue",Arial,sans-serif;margin:0;line-height:1.6;color:#1E1A12;background:#FFFCF0;font-size:18px}}
+.kop{{background:#FFD21F;padding:22px}} .kop a{{font-weight:800;font-size:1.4rem;color:#1E1A12;text-decoration:none}}
+.blad{{max-width:560px;margin:32px auto;padding:30px 32px;background:#fff;border:1.5px solid #E9DFB8;border-radius:20px}}
+h1{{font-size:1.7rem;line-height:1.15;margin:0 0 12px}} a{{color:#1E1A12}}
+button{{font:inherit;font-weight:700;padding:13px 24px;border:0;border-radius:999px;background:#1E1A12;color:#FFD21F;cursor:pointer}}
+label{{display:block;padding:10px 0;border-bottom:1px solid #E9DFB8}} .klein{{color:#665E4C;font-size:.92rem}}
+@media (max-width:600px){{.blad{{margin:20px 14px;padding:24px 20px}}}}
 </style></head><body>
-<p><a class="logo" href="{html.escape(m['site_url'])}/">{html.escape(m['naam'])}</a></p>
-<h1>{html.escape(title)}</h1>
+<div class="kop"><a href="{html.escape(m['site_url'])}/"><img src="{html.escape(m['site_url'])}/logo/loopseintje-woordmerk.svg" alt="{html.escape(m['naam'])}" height="34" style="display:block;height:34px;width:auto"></a></div>
+<div class="blad"><h1>{html.escape(title)}</h1>
 {body_html}
-</body></html>"""
+</div></body></html>"""
     return {"statusCode": status, "headers": {"Content-Type": "text/html; charset=utf-8",
                                               "Referrer-Policy": "no-referrer"}, "body": page}
 

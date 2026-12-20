@@ -2,100 +2,204 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{naam}}: een seintje als de inschrijving opent</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{naam}}: krijg een mail zodra de inschrijving opent</title>
 <meta name="description" content="{{slogan}}">
-<link rel="stylesheet" href="stijl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Caveat:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="logo/favicon.ico" sizes="32x32">
+<link rel="icon" href="logo/loopseintje-favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFD21F">
+<link rel="stylesheet" href="stijl.css?v={{v}}">
 {{plausible}}
 </head>
 <body>
-<header>
-  <p class="logo">{{naam}}</p>
-  <h1>Nooit meer te laat voor je loopje</h1>
-  <p class="intro">Populaire loopjes zitten vaak binnen een paar uur vol. Kies hieronder je loopjes en je krijgt
-  per loopje precies twee mails: de dag voordat de inschrijving opent en op de dag zelf. Geen nieuwsbrief, geen reclame.</p>
-</header>
 
-<main>
-<form id="aanmelden" novalidate>
-  <h2>1. Kies je loopjes</h2>
-  <input type="search" id="zoek" placeholder="Zoek op naam of plaats" aria-label="Zoek een loopje">
-  <div id="loopjes">
-{{loopjes}}
+<div class="sun">
+  <div class="col">
+    <header class="top">
+      <div class="mark">
+        <img class="woordmerk" src="logo/loopseintje-woordmerk.svg" alt="{{naam}}" width="148" height="34">
+      </div>
+      <a href="#organisator">Organiseer je een loop? Geef je datum door</a>
+    </header>
+    <section class="hero">
+      <h1>Krijg een mail <u>zodra de inschrijving</u> van jouw loop <u>opent</u>.</h1>
+      <p class="lead">Gratis. Maximaal twee mails per loop, meer niet.</p>
+      <button class="go" id="go" type="button">Kies de loopjes waarvoor je een mail wilt</button>
+    </section>
   </div>
-  <p class="klein">Staat je loopje er niet bij? Mail het naar <a href="mailto:{{contact_email}}">{{contact_email}}</a>.</p>
+</div>
 
-  <h2>2. Je e-mailadres</h2>
-  <input type="email" name="email" id="email" required autocomplete="email" placeholder="jij@voorbeeld.nl" aria-label="E-mailadres">
-  <!-- Only bots fill this in -->
-  <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" class="verstopt" aria-hidden="true">
+<div class="col">
+  <article class="letter" aria-label="Brief van {{eigenaar}}">
+    <p class="hi">Hoi daar!</p>
+    <p><mark>Dit is vast herkenbaar:</mark></p>
+    <p>Je wilt meedoen aan een hardloopwedstrijd. Je checkt wanneer de loop is en zet hem vast in je agenda. Wanneer de inschrijving opent, moet je zelf uitzoeken, als het al bekend is.</p>
+    <p>Alleen...</p>
+    <p><mark>Tegen de tijd dat je eraan denkt, is de loop alweer vol.</mark></p>
+    <p>Dus schrijf je je in voor de nieuwsbrief. Van elke loop één. Het gevolg: talloze mails over shirts, sponsors en trainingsschema’s.</p>
+    <p>Maar...</p>
+    <p>Je mist nog steeds dat ene bericht waar het om ging: de inschrijving.</p>
+    <p>Dat overkwam mij net iets te vaak.</p>
+    <p>Daarom heb ik {{naam}} gemaakt. Het doet precies één ding: je op tijd een seintje geven. <mark>Per loop krijg je twee mails: de dag voordat de inschrijving opent, en op het moment dat hij opent.</mark> Geen eindeloze mails, 100% spamvrij.</p>
+    <p>Kies hieronder je loopjes en mis nooit meer een inschrijving.</p>
+    <div class="signed">
+      <div class="face"><img src="dirk.jpg?v={{v}}" alt="Foto van {{eigenaar}}" width="240" height="240"></div>
+      <div><span class="sig">{{eigenaar}}</span><small>{{eigenaar}}, hardloper uit Oosterbeek die iets te vaak misgreep</small></div>
+    </div>
+  </article>
 
-  <button type="submit" id="knop">Stuur mij een seintje</button>
-  <p class="klein">Je krijgt eerst een mail om je aanmelding te bevestigen. Afmelden kan altijd met één klik.
-  We gebruiken je adres nergens anders voor. Lees de <a href="privacy.html">privacyverklaring</a>.</p>
-  <p id="bericht" role="status" aria-live="polite"></p>
-</form>
+  <section class="sec">
+    <h2>Hoe werkt het?</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><span>Je vinkt de loopjes aan die je niet wilt missen.</span></li>
+      <li><span class="n">2</span><span>Je vult je e-mailadres in en klikt op de link in de mail om je seintje te bevestigen.</span></li>
+      <li><span class="n">3</span><span>Je krijgt een mail de dag van tevoren, en een mail als de inschrijving opent.</span></li>
+    </ol>
 
-<section class="hoe">
-  <h2>Hoe werkt het?</h2>
-  <ol>
-    <li>Wij houden elke dag de sites van de organisatoren in de gaten.</li>
-    <li>De avond voordat de inschrijving opent krijg je een mail, zodat je een wekker kunt zetten.</li>
-    <li>Op de dag zelf krijg je nog een seintje, met een link naar de inschrijving.</li>
-  </ol>
-  <p>Vlak voor elke mail kijken we nog één keer op de site van de organisator. Klopt er iets niet, dan sturen we
-  liever niets dan een verkeerde datum.</p>
-</section>
-</main>
+    <h3 class="sub">Dit zijn de enige twee mails die je krijgt</h3>
+    <p class="subintro">Zo zien ze eruit, met de Posbankloop als voorbeeld. Kort en duidelijk: wanneer de inschrijving opent en waar je je inschrijft.</p>
+    <div class="mails">
+      <div>
+        <span class="lab">Mail 1: de avond ervoor</span>
+        <div class="mailcard">
+          <div class="hd"><b>Morgen opent de inschrijving van Ehrmann Posbankloop</b>Van {{eigenaar}} van {{naam}} · donderdag 31 december, 19:00</div>
+          <div class="bd">
+            <p>Hoi,</p>
+            <p>De inschrijving van de Ehrmann Posbankloop opent morgen, vrijdag 1 januari.</p>
+            <p>Deze loop raakt vaak snel vol. Vorig jaar was hij uitverkocht.</p>
+            <p><strong>Zet nu een wekker</strong>, dan hoef je er morgen niet meer aan te denken. Morgenochtend krijg je van mij nog één mail met de link.</p>
+            <p>Fijne jaarwisseling,<br>{{eigenaar}}</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="lab">Mail 2: op de dag zelf</span>
+        <div class="mailcard">
+          <div class="hd"><b>Vandaag opent de inschrijving van Ehrmann Posbankloop</b>Van {{eigenaar}} van {{naam}} · vrijdag 1 januari, 07:00</div>
+          <div class="bd">
+            <p>Hoi,</p>
+            <p>Vandaag opent de inschrijving. Hier schrijf je je in:</p>
+            <p><u>deposbankloop.nl</u></p>
+            <p>Wees er snel bij, want deze loop raakt vaak vol.</p>
+            <p>Dit was mijn laatste mail over de Posbankloop. Succes, en een fijne loop op 26 september!<br>{{eigenaar}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="subintro">Weet de organisatie het tijdstip, dan komt mail 2 een uur van tevoren. Opent de inschrijving midden in de nacht, dan krijg je hem de avond ervoor.</p>
 
-<footer>
-  <p>{{naam}} is een klein project van {{eigenaar}}. Vragen of tips: <a href="mailto:{{contact_email}}">{{contact_email}}</a>
-  · <a href="privacy.html">Privacy</a></p>
-</footer>
+    <h3 class="sub">Herken je dit?</h3>
+    <ul class="nots">
+      <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M5 6l20 19M25 5L6 25"/></svg><span>Je wilde alleen weten wanneer de inschrijving opent. Je kreeg een nieuwsbrief met kortingscodes voor energiegels.</span></li>
+      <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M5 6l20 19M25 5L6 25"/></svg><span>Je loopmaatje vraagt "Heb jij je al ingeschreven?" en jij wist niet eens dat het al kon.</span></li>
+      <li><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M5 6l20 19M25 5L6 25"/></svg><span>Je opent de site om je in te schrijven en ziet alleen nog "Uitverkocht. Zet je op de wachtlijst."</span></li>
+    </ul>
+    <p class="belofte"><span class="hand">Ik beloof je: bij mij krijg je alleen waar je om vroeg.</span> Geen nieuwsbrief, geen account, geen partners. Ik geef je adres aan niemand. Twee mails per loop, en daarna hoor je niets meer van me.</p>
+  </section>
 
-<script>
-const API = "{{api_url}}";
-const form = document.getElementById("aanmelden");
-const bericht = document.getElementById("bericht");
-const knop = document.getElementById("knop");
+  <section class="sec" id="loopjes">
+    <h2>Voor welke loop wil je een mail?</h2>
+    <p class="intro">Bovenaan staan de lopen die snel vol raken. Zoek je loop, of filter op wat bij je past, en vink aan. Tik op een loop voor meer uitleg.</p>
 
-document.getElementById("zoek").addEventListener("input", (e) => {
-  const q = e.target.value.trim().toLowerCase();
-  document.querySelectorAll("#loopjes label").forEach((l) => {
-    l.hidden = q && !l.dataset.zoek.includes(q);
-  });
-});
+    <div class="filters" role="search" aria-label="Zoek en filter de lopen">
+      <div class="frow">
+        <label class="flab" for="fZoek">Zoek je loop of je woonplaats</label>
+        <input class="zoek" id="fZoek" type="search" autocomplete="off" enterkeyhint="search" placeholder="Bijvoorbeeld Zevenheuvelenloop of Arnhem">
+      </div>
+      <div class="frow" id="rWaar" hidden>
+        <span class="flab" id="lWaar"></span>
+        <div class="chips" id="fKies" hidden></div>
+        <div class="chips" id="fStraal">
+          <button class="chip" type="button" data-straal="0">Alles, dichtstbij eerst</button>
+          <button class="chip" type="button" data-straal="10">Binnen 10 km</button>
+          <button class="chip" type="button" data-straal="25">Binnen 25 km</button>
+          <button class="chip" type="button" data-straal="50">Binnen 50 km</button>
+        </div>
+        <p class="fnote">Je browser rekent de afstand uit. Je woonplaats gaat nergens heen.</p>
+      </div>
+      <div id="fExtra" class="fextra">
+      <div class="frow">
+        <span class="flab" id="lKm">Afstand <small>(kies er een of meer)</small></span>
+        <div class="chips" id="fKm" aria-labelledby="lKm">
+          <button class="chip" type="button" data-km="vijf">5 km</button>
+          <button class="chip" type="button" data-km="tien">10 km</button>
+          <button class="chip" type="button" data-km="vijftien">15 km</button>
+          <button class="chip" type="button" data-km="halve">Halve</button>
+          <button class="chip" type="button" data-km="hele">Hele of langer</button>
+          <button class="chip" type="button" data-km="trail">Trail</button>
+        </div>
+      </div>
+      <div class="frow">
+        <span class="flab" id="lSeizoen">Wanneer is de loop?</span>
+        <div class="chips" id="fSeizoen" aria-labelledby="lSeizoen">
+          <button class="chip" type="button" data-seizoen="winter">Winter</button>
+          <button class="chip" type="button" data-seizoen="voorjaar">Voorjaar</button>
+          <button class="chip" type="button" data-seizoen="zomer">Zomer</button>
+          <button class="chip" type="button" data-seizoen="najaar">Najaar</button>
+        </div>
+      </div>
+      </div>
+      <div class="fbottom">
+        <span class="count" id="count" aria-live="polite"></span>
+        <button class="textbtn" type="button" id="fReset">Wis filters</button>
+      </div>
+    </div>
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const loopjes = [...form.querySelectorAll("input[name=loopjes]:checked")].map((i) => i.value);
-  const email = document.getElementById("email").value.trim();
-  if (!loopjes.length) { toon("Kies minstens één loopje.", true); return; }
-  if (!email.includes("@")) { toon("Vul je e-mailadres in.", true); return; }
-  knop.disabled = true;
-  try {
-    const resp = await fetch(API + "/aanmelden", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, loopjes, website: document.getElementById("website").value }),
-    });
-    const data = await resp.json();
-    toon(data.bericht, !data.ok);
-    if (data.ok) {
-      form.reset();
-      if (window.plausible) window.plausible("Aanmelding", { props: { loopjes: String(loopjes.length) } });
-    }
-  } catch (err) {
-    toon("Dat lukte niet. Controleer je internet en probeer het nog eens.", true);
-  } finally {
-    knop.disabled = false;
-  }
-});
+    <div id="groups"></div>
 
-function toon(tekst, fout) {
-  bericht.textContent = tekst;
-  bericht.className = fout ? "fout" : "goed";
-}
-</script>
+    <div class="join" id="aanmelden" aria-live="polite"></div>
+  </section>
+
+  <section class="sec">
+    <h2>Vragen die je misschien hebt</h2>
+    <div class="faq">
+      <div>
+        <h3>Is het echt gratis?</h3>
+        <p>Ja. Ik betaal de kosten nu zelf. Later wil ik dat misschien gaan dekken met een sponsor, maar dat zien we dan wel.</p>
+      </div>
+      <div>
+        <h3>Hoe weet jij wanneer een inschrijving opent?</h3>
+        <p>Ik kijk elke dag op de sites van de organisaties. Vlak voor elke mail kijk ik nog één keer.</p>
+      </div>
+      <div>
+        <h3>Wat als de datum nog niet bekend is?</h3>
+        <p>Dan kun je de loop toch aanvinken. Zodra de organisatie de datum noemt, weet ik het, en krijg jij je mail de dag ervoor.</p>
+      </div>
+      <div>
+        <h3>Kan ik weer stoppen?</h3>
+        <p>Ja. Onder elke mail staat een link. Eén klik en je bent weg. Lees ook de <a href="privacy.html">privacyverklaring</a>.</p>
+      </div>
+      <div>
+        <h3>Mijn loop staat er niet bij</h3>
+        <p>Dat kan, ik begin met de loopjes die ik zelf ken. <a class="streep" href="mailto:{{contact_email}}?subject=Loop%20toevoegen%3A%20&amp;body=Hoi%20{{eigenaar}}%2C%0A%0ADeze%20loop%20mis%20ik%20op%20{{naam}}%3A%0A%0ANaam%20van%20de%20loop%3A%0APlaats%3A%0AWebsite%3A%0ADatum%20van%20de%20loop%20%28als%20je%20die%20weet%29%3A%0A%0AGroet%2C%0A">Mail me welke loop je mist</a>, dan zet ik hem erbij.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="org" id="organisator">
+    <h2>Organiseer je een loop?</h2>
+    <p>Geef me je inschrijfdatum door. Dan staat je loop er gratis bij, en krijgen de lopers die erop wachten precies op tijd een mail.</p>
+    <a class="btn" href="mailto:{{contact_email}}?subject=Mijn%20loop%20op%20{{naam}}&amp;body=Hoi%20{{eigenaar}}%2C%0A%0AIk%20organiseer%20een%20loop%20en%20wil%20hem%20graag%20doorgeven.%0A%0ANaam%20van%20de%20loop%3A%0AWebsite%3A%0ADatum%20van%20de%20loop%3A%0AInschrijving%20opent%20op%20%28datum%20en%20tijd%29%3A%0A%0AGroet%2C%0A">Mail me over je loop</a>
+  </section>
+
+  <footer>
+    <span class="hand">Fijne loop gewenst!</span>
+    <p>Ik check elke dag de sites van de organisaties (laatst bijgewerkt: {{stand}}). Een openingsdatum zet ik er pas bij als de organisatie hem zelf heeft bekendgemaakt.</p>
+    <p>{{naam}} is een project van {{eigenaar}}, gemaakt uit liefde voor lopen en frustratie over te laat zijn bij inschrijven. Vragen of tips? Mail naar <a href="mailto:{{contact_email}}">{{contact_email}}</a> · <a href="privacy.html">Privacy</a></p>
+  </footer>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <span id="barTxt"></span>
+  <button id="barBtn" type="button">Verder: vul je e-mailadres in</button>
+</div>
+
+<script>var API="{{api_url}}",RACES={{races_json}};</script>
+<script src="app.js?v={{v}}"></script>
 </body>
 </html>

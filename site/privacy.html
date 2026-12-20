@@ -4,15 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy - {{naam}}</title>
-<link rel="stylesheet" href="stijl.css">
+<link rel="icon" href="logo/favicon.ico" sizes="32x32">
+<link rel="icon" href="logo/loopseintje-favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFD21F">
+<link rel="stylesheet" href="stijl.css?v={{v}}">
 {{plausible}}
 </head>
 <body>
-<header>
-  <p class="logo"><a href="./" style="text-decoration:none">{{naam}}</a></p>
-  <h1>Privacy bij {{naam}}</h1>
-</header>
+<div class="sun kort"><div class="col"><header class="top">
+  <a class="mark" href="./"><img class="woordmerk" src="logo/loopseintje-woordmerk.svg" alt="{{naam}}" width="148" height="34"></a>
+  <a href="./">Terug naar de loopjes</a>
+</header></div></div>
+<div class="col">
 <main class="verklaring">
+<h1>Privacy bij {{naam}}</h1>
 <p>{{naam}} stuurt je een seintje als de inschrijving voor een loopje opent. Meer niet.
 {{naam}} is een project van {{eigenaar}}, bereikbaar via <a href="mailto:{{contact_email}}">{{contact_email}}</a>.</p>
 
@@ -60,6 +67,7 @@ dan kun je een klacht indienen bij de <a href="https://www.autoriteitpersoonsgeg
 
 <p class="klein">Laatst bijgewerkt: {{bijgewerkt}}.</p>
 </main>
-<footer><p><a href="./">Terug naar {{naam}}</a></p></footer>
+<footer><span class="hand">Fijne loop gewenst!</span><p><a href="./">Terug naar {{naam}}</a></p></footer>
+</div>
 </body>
 </html>

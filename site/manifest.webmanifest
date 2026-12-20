@@ -1,0 +1,13 @@
+{
+ "name": "{{naam}}",
+ "short_name": "{{naam}}",
+ "description": "{{slogan}}",
+ "start_url": "./",
+ "display": "browser",
+ "background_color": "#FFFCF0",
+ "theme_color": "#FFD21F",
+ "icons": [
+  {"src": "logo/loopseintje-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "logo/loopseintje-512.png", "sizes": "512x512", "type": "image/png"}
+ ]
+}
