@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-12-20",
-  "hash": "b1a01332df8cee0f1d173c15f5dab4eedbc4d53c8968db476840dc1b57311faa",
+  "gecontroleerd_op": "2026-12-21",
+  "hash": "3a330fdeb36f72a7f4120f90d6b753754d484ffd50f00fbb0e713ba80ae40c3e",
   "status": {
     "datum_loopje": {
       "bron_url": "https://lingezegenmarathon.nl/",
@@ -22,7 +22,7 @@
     },
     "inschrijving_status": {
       "bron_url": "https://lingezegenmarathon.nl/",
-      "bron_zin": "De loopafstanden zijn uitverkocht. De wandeltocht is nog open.",
+      "bron_zin": "Hele marathon Start 10.00 uur · €52,95 Uitverkocht",
       "waarde": "vol",
       "zekerheid": "hoog"
     }
