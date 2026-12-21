@@ -27,6 +27,16 @@ maildienst: Scaleway Transactional Email (Frankrijk)
 # Wie de verklaring uitgeeft (voor de privacyverklaring).
 eigenaar: Dirk
 
+# Je eigen tekst in de mails, bijvoorbeeld een grapje. Leeg laten = weglaten.
+# Het komt net boven de groet. Een nieuwe regel maak je met \n.
+mail_extra:
+  bevestiging: ""   # de mail "Bevestig je aanmelding"
+  dag_ervoor: ""    # het seintje de dag voordat de inschrijving opent
+  dag_zelf: ""      # het seintje op de dag zelf
+
+# Sponsorregel, klein onderaan elk seintje. Leeg laten = weglaten.
+sponsorregel: ""
+
 # Plausible: plak hier het stukje code uit je Plausible-dashboard
 # (Site settings > General > Site installation). Leeg = geen statistieken.
 plausible_snippet: ""
