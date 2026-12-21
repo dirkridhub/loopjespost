@@ -1,0 +1,23 @@
+id: enschede-marathon
+naam: "Enschede Marathon"
+plaats: Enschede
+provincie: Overijssel
+
+datum_loopje: 2027-04-11
+afstanden_km: [5, 10, 21.1, 42.2]
+
+website: https://www.enschedemarathon.nl/
+inschrijfpagina: https://www.enschedemarathon.nl/en/afstanden/elektramat-marathon/
+
+inschrijving:
+  status: open                 # correction by Claude, 2026-12-21
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url: https://www.enschedemarathon.nl/en/afstanden/elektramat-marathon/
+  zin: "Early registration until January 1, 2027: €75.00"
+  gecontroleerd_op: 2026-12-21
+
+verkoopt_vaak_uit: false
+notities: "Oudste marathon van Nederland. Eigen site op 20-12-2026: zondag 11 april 2027, inschrijving open (vroegboekprijs tot 1 januari)."

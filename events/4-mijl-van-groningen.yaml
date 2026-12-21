@@ -1,0 +1,23 @@
+id: 4-mijl-van-groningen
+naam: "4 Mijl van Groningen"
+plaats: Groningen
+provincie: Groningen
+
+datum_loopje: 2027-10-10
+afstanden_km: [6.4]
+
+website: https://www.4mijl.nl/
+inschrijfpagina:
+
+inschrijving:
+  status: nog_niet_open        # correction by Claude, 2026-12-21
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url: https://www.4mijl.nl/
+  zin: "Geef je interesse op voor 2027!"
+  gecontroleerd_op: 2026-12-21
+
+verkoopt_vaak_uit: true
+notities: "Van Haren naar de Vismarkt. Editie 2026 uitverkocht met 30.000 lopers. 40ste editie op zondag 10 oktober 2027 (bron: Instagram van de organisatie, via eigen site); opening inschrijving nog niet bekend."

@@ -1,0 +1,23 @@
+id: tilburg-ten-miles
+naam: "Tilburg Ten Miles"
+plaats: Tilburg
+provincie: Noord-Brabant
+
+datum_loopje: 2027-09-26
+afstanden_km: [5, 10, 16.1]
+
+website: https://www.tilburgtenmiles.nl/
+inschrijfpagina:
+
+inschrijving:
+  status: nog_niet_open        # correction by Claude, 2026-12-21
+  opent_datum:
+  opent_tijd:
+
+bron:
+  url: https://www.tilburgtenmiles.nl/
+  zin: "Zaterdag 25 & zondag 26 september 2027"
+  gecontroleerd_op: 2026-12-21
+
+verkoopt_vaak_uit: false
+notities: "Lopen op zondag 26 september 2027 (wandeltocht op zaterdag). Inschrijving 2026 opende op 21 mei 2026; voor 2027 alleen een interesselijst."

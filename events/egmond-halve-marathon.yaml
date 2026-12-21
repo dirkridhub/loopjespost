@@ -3,7 +3,7 @@ naam: "Egmond Halve Marathon"
 plaats: Egmond aan Zee
 provincie: Noord-Holland
 
-datum_loopje:                  # filled in by the monitor
+datum_loopje: 2027-01-10       # eigen site: "In 2027, the 52nd edition will be held on Sunday, 10 January."
 afstanden_km: [10.5, 21.1]
 
 website: https://www.egmondhalvemarathon.nl/
@@ -20,4 +20,4 @@ bron:
   gecontroleerd_op:
 
 verkoopt_vaak_uit: true
-notities: "Losse startbewijzen voor de halve waren binnen een maand weg. Website via eigen gegevens (12-11-2026)."
+notities: "Losse startbewijzen voor de halve waren binnen een maand weg. Website via eigen gegevens (12-11-2026). Editie 2027 (10 januari): halve en kwart zijn vol volgens RODI, 25-11-2026."

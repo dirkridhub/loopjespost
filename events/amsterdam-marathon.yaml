@@ -4,7 +4,7 @@ plaats: Amsterdam
 provincie: Noord-Holland
 
 datum_loopje:                  # filled in by the monitor
-afstanden_km: []
+afstanden_km: [21.1, 42.2]
 
 website: https://www.tcsamsterdammarathon.nl/
 inschrijfpagina: https://www.tcsamsterdammarathon.nl/inschrijven

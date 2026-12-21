@@ -1,0 +1,23 @@
+id: kustmarathon-zeeland
+naam: "Kustmarathon Zeeland"
+plaats: Zoutelande
+provincie: Zeeland
+
+datum_loopje: 2027-10-02
+afstanden_km: [42.2]
+
+website: https://www.kustmarathon.nl/
+inschrijfpagina:
+
+inschrijving:
+  status: nog_niet_open        # correction by Claude, 2026-12-21
+  opent_datum: 2027-01-01
+  opent_tijd: "00:00"
+
+bron:
+  url: https://www.kustmarathon.nl/
+  zin: "1 januari om 00.00 uur start de inschrijving"
+  gecontroleerd_op: 2026-12-21
+
+verkoopt_vaak_uit: true
+notities: "Eigen site op 21-12-2026: Kustmarathon 2 oktober 2027, andere onderdelen (Ladiesrun, Trailrun, Wandelmarathon) op 1 of 3 oktober. Het jaartal bij '1 januari' staat er niet letterlijk, maar de pagina gaat over 2027."

@@ -4,7 +4,7 @@ plaats: Rotterdam
 provincie: Zuid-Holland
 
 datum_loopje:                  # filled in by the monitor
-afstanden_km: []
+afstanden_km: [42.2]
 
 website: https://nnmarathonrotterdam.nl/
 inschrijfpagina: https://nnmarathonrotterdam.nl/inschrijven/
