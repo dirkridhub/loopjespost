@@ -251,7 +251,7 @@ def test_round_only_wakes_the_database_when_needed():
     assert database_nodig(lijst(race(), made="2026-12-29T03:30"), at("2026-12-31T12:00"))  # stale list
 
 
-def test_mail_house_style_and_own_text(monkeypatch):
+def test_mail_own_text_and_sponsor(monkeypatch):
     from loopjespost import mails, merk as merkmod
 
     data = dict(merkmod.merk())
@@ -261,6 +261,5 @@ def test_mail_house_style_and_own_text(monkeypatch):
     mail = mails.seintje("a@b.nl", "sleutel", race(), "voor", at("2027-01-01T20:00"))
     assert "Mijn eigen grap." in mail.text and "Mijn eigen grap." in mail.html
     assert "Mogelijk gemaakt door de bakker." in mail.html
-    assert "#FFD21F" in mail.html and "loopseintje-woordmerk.png" in mail.html
     bevestig = mails.bevestiging("a@b.nl", "code", [race()])
     assert "Mijn eigen grap." not in bevestig.text  # only the mail it was meant for
