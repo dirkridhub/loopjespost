@@ -1,0 +1,35 @@
+# Counts subscribers in the address book. Numbers only, never addresses.
+# Start by hand: Actions > "Aantallen tellen" > Run workflow. The result is on the run's summary page.
+name: Aantallen tellen
+
+on:
+  workflow_dispatch:
+
+jobs:
+  tel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Tellen
+        env:
+          SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
+          SCALEWAY_APPLICATION_ID: 6c8052dc-514f-4647-973f-b3bd83e12cad
+          DB_HOST: ede43823-8bec-4662-a234-d2023249bc75.pg.sdb.fr-par.scw.cloud
+          DB_NAME: loopseintje
+        run: |
+          python -m loopjespost.beheer > tellingen.json
+          cat tellingen.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          t = json.load(open("tellingen.json"))
+          print("## Aantallen Loopseintje\n")
+          print(f"- Bevestigd: **{t['bevestigd']}**")
+          print(f"- Nog niet bevestigd: **{t['onbevestigd']}**\n")
+          print("| Loop | Volgers |\n|---|---|")
+          for loop, n in sorted(t["per_loopje"].items(), key=lambda x: -x[1]):
+              print(f"| {loop} | {n} |")
+          PY
