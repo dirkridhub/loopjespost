@@ -110,8 +110,6 @@ def bouw(root: Path = ROOT, out: Path | None = None, nu: dt.datetime | None = No
     for name in ("stijl.css", "app.js", "renner.js", "dirk.jpg", "woonplaatsen.json"):
         shutil.copy(src / name, out / name)
     shutil.copytree(src / "logo", out / "logo", dirs_exist_ok=True)
-    # The mails show the logo as PNG (mail programs don't show SVG).
-    shutil.copy(root / "logo" / "loopseintje-woordmerk.png", out / "logo" / "loopseintje-woordmerk.png")
     return out
 
 
