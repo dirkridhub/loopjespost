@@ -7,17 +7,10 @@
   --display:"Bricolage Grotesque","Trebuchet MS","Segoe UI",sans-serif;
   --body:"Figtree","Segoe UI","Helvetica Neue",Arial,sans-serif;
   --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+  color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    color-scheme:dark;
-    --sun-pale:#3A3110;
-    --bg:#17140C; --surface:#231F15; --ink:#F6F0DA; --muted:#B8AE92; --line:#3D3624;
-    --pen:#9AABFF; --paper:#FFFDF2; --hot:#FF7A5C;
-  }
 }
 *,*::before,*::after{box-sizing:inherit;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
