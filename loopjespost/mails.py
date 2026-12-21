@@ -33,74 +33,20 @@ def datum(day: dt.date) -> str:
     return f"{WEEKDAYS[day.weekday()]} {day.day} {MONTHS[day.month - 1]}"
 
 
-# House style: the same colours as the site (site/stijl.css), as plain inline styles,
-# because mail programs ignore style sheets and SVG.
-INK, MUTED, SUN, CREAM, PAPER, LINE = "#1E1A12", "#665E4C", "#FFD21F", "#FFFCF0", "#FFFDF2", "#E9DFB8"
-FONT = "-apple-system,'Segoe UI',Roboto,Arial,sans-serif"
-
-
-def _p(text: str, style: str = "") -> str:
-    body = html.escape(text).replace("\n", "<br>")
-    return f'<p style="margin:0 0 16px;{style}">{body}</p>'
-
-
-def _button(label: str, url: str) -> str:
-    return (f'<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 20px"><tr>'
-            f'<td style="background:{SUN};border-radius:10px">'
-            f'<a href="{html.escape(url)}" style="display:inline-block;padding:13px 22px;color:{INK};'
-            f'font-weight:700;text-decoration:none;font-size:16px">{html.escape(label)}</a></td></tr></table>')
-
-
 def _render(paragraphs: list) -> tuple[str, str]:
-    """paragraphs: strings, or (text, url) for a link on its own line.
-
-    The first link becomes a yellow button. Everything after "--" is the small print at the bottom.
-    """
-    m = merk()
-    text_parts, body, foot = [], [], []
-    in_footer, button_done = False, False
+    """paragraphs: strings, or (text, url) for a link on its own line."""
+    text_parts, html_parts = [], []
     for p in paragraphs:
-        if p == "--":
-            in_footer = True
-            text_parts.append("--")
-            continue
         if isinstance(p, tuple):
             label, url = p
             text_parts.append(f"{label}:\n{url}")
-            if in_footer:
-                foot.append(f'<a href="{html.escape(url)}" style="color:{MUTED}">{html.escape(label)}</a>')
-            elif not button_done:
-                body.append(_button(label, url))
-                button_done = True
-            else:
-                body.append(f'<p style="margin:0 0 16px"><a href="{html.escape(url)}" '
-                            f'style="color:{INK};font-weight:600">{html.escape(label)}</a></p>')
+            html_parts.append(f'<p><a href="{html.escape(url)}">{html.escape(label)}</a></p>')
         else:
             text_parts.append(p)
-            if in_footer:
-                foot.append(html.escape(p))
-            else:
-                body.append(_p(p))
-    logo = f"{m['site_url']}/logo/loopseintje-woordmerk.png"
-    footer = "".join(f'<p style="margin:0 0 8px">{f}</p>' for f in foot)
-    page = (
-        '<!doctype html><html lang="nl"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<meta name="color-scheme" content="light"></head>'
-        f'<body style="margin:0;padding:0;background:{CREAM}">'
-        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{CREAM}">'
-        '<tr><td align="center" style="padding:24px 12px">'
-        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">'
-        f'<tr><td style="padding:0 4px 16px"><a href="{html.escape(m["site_url"])}/">'
-        f'<img src="{html.escape(logo)}" alt="{html.escape(m["naam"])}" width="170" '
-        'style="display:block;width:170px;height:auto;border:0"></a></td></tr>'
-        f'<tr><td style="background:{PAPER};border:1px solid {LINE};border-top:6px solid {SUN};'
-        f'border-radius:14px;padding:28px 28px 12px;font-family:{FONT};font-size:16px;line-height:1.55;'
-        f'color:{INK}">' + "".join(body) + '</td></tr>'
-        f'<tr><td style="padding:18px 6px 0;font-family:{FONT};font-size:13px;line-height:1.5;'
-        f'color:{MUTED}">' + footer + '</td></tr>'
-        '</table></td></tr></table></body></html>'
-    )
+            html_parts.append(f"<p>{html.escape(p)}</p>")
+    body = "\n".join(html_parts)
+    page = ('<!doctype html><html><body style="font-family:-apple-system,Segoe UI,Arial,sans-serif;'
+            'font-size:16px;line-height:1.5;color:#1d1d1f;max-width:560px">' + body + "</body></html>")
     return "\n\n".join(text_parts), page
 
 
