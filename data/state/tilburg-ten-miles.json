@@ -1,0 +1,30 @@
+{
+  "gecontroleerd_op": "2026-12-22",
+  "hash": "c586cee32ba3aa44bab4639dc7a154077c1bf43ae71af1da77bce0e890c6637b",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "https://www.tilburgtenmiles.nl/",
+      "bron_zin": "Zaterdag 25 & zondag 26 september 2027",
+      "waarde": "2027-09-26",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "onbekend",
+      "zekerheid": "laag"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "datum": "2026-12-22",
+    "loopje": "utrecht-marathon",
+    "naam": "Utrecht Marathon",
+    "wijzigingen": [
+      {
+        "bron_url": "https://utrechtmarathon.com/",
+        "bron_zin": "16/12/2026 Inschrijvingen HiPRO Utrecht Marathon 2027 geopend",
+        "nieuw": "2026-12-16",
+        "oud": "",
+        "veld": "inschrijving_opent_datum"
+      }
+    ]
+  }
+]

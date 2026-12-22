@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-12-21",
-  "hash": "d990851f21ff38d122a3fdab66b83d64e39d97bffa1c28e63ade17be132ddcbe",
+  "gecontroleerd_op": "2026-12-22",
+  "hash": "9ea0bd251b3cc21dbed86a074bc877e0f0fe1eda1514c9b761d295558a70feea",
   "status": {
     "datum_loopje": {
       "bron_url": "https://venloop.nl/hardlopen/arrow-venloop/",
@@ -9,8 +9,8 @@
       "zekerheid": "hoog"
     },
     "inschrijving_opent_datum": {
-      "bron_url": "https://venloop.nl/hardlopen/arrow-venloop/",
-      "bron_zin": "Je kunt je hiervoor inschrijven vanaf 1 augustus 2026, 00:00 uur",
+      "bron_url": "https://www.venloop.nl/",
+      "bron_zin": "Inschrijvingen openen 1 augustus",
       "waarde": "2026-08-01",
       "zekerheid": "hoog"
     },

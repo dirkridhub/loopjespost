@@ -1,0 +1,30 @@
+{
+  "gecontroleerd_op": "2026-12-22",
+  "hash": "a5ed5a31defecab9319ee710507e6d947d04c88ea5e86c4c48bf947a2109cf9b",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "https://www.kustmarathon.nl/",
+      "bron_zin": "Kustmarathon 2 oktober 2027",
+      "waarde": "2027-10-02",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "onbekend",
+      "zekerheid": "laag"
+    }
+  }
+}
