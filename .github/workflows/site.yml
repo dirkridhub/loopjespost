@@ -1,11 +1,16 @@
 # Builds the sign-up page and loopjes.json and publishes them with GitHub Pages.
-# Runs after every change to the races (the daily check commits to data/), and by hand.
+# Runs after every change Dirk pushes, after every daily check, and by hand.
+# The daily check pushes with GITHUB_TOKEN, and GitHub starts no "push" workflows for that,
+# so workflow_run is what gets newly found dates online.
 name: Site bouwen
 
 on:
   push:
     branches: [main]
     paths: ["events/**", "data/state/**", "site/**", "merk.yaml", "loopjespost/**"]
+  workflow_run:
+    workflows: ["Dagelijkse controle"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -19,12 +24,16 @@ concurrency:
 
 jobs:
   bouwen:
+    # Not after a failed check: the list must then get old, so the send script raises its alarm.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # include what the daily check just committed
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

@@ -259,3 +259,20 @@ privacyadvies en het bezorgadvies. Getest met 21 nieuwe tests, op SQLite én op 
 **Nog niet gebouwd:** de "wil je blijven?"-mail na 18 maanden zonder loopjes (pas in 2028 nodig), het automatisch
 verwerken van bounces en spamklachten via Scaleway (nu met de hand: `python -m loopjespost.beheer verwijder <adres>`),
 en het vaker controleren van de monitor vlak voor een opening.
+
+## 2026-12-22 — Seintje als een inschrijving onverwacht open is, en de site ververst na elke controle
+
+**Keuze:**
+- **Eén mail "de inschrijving is nu open"** als de monitor een loop van "niet open" naar "open" ziet gaan terwijl de
+  volgers de mail van de dag zelf niet kregen. Nooit meer dan twee mails per loop. Wat al open was toen we voor het
+  eerst keken, telt niet: dan weten we niet hoe lang al.
+- De monitor onthoudt de dag in `data/state/` (`open_sinds`). De mail gaat tussen 07:00 en 23:00, na dezelfde laatste
+  check op de site, en wordt tot twee dagen later elk uur opnieuw geprobeerd (elk uur in plaats van elk kwartier,
+  zodat de database niet de hele dag wakker blijft).
+- **Wie een volle loop aanvinkt voor volgend jaar, blijft staan.** Eerst werd die keuze dezelfde nacht opgeruimd als
+  de openingsdatum al voorbij was.
+- **De site wordt na elke geslaagde dagelijkse controle opnieuw gebouwd** (`workflow_run`). De controle pusht met
+  GITHUB_TOKEN en daarop start GitHub geen andere workflows, dus nieuwe datums kwamen niet online.
+
+**Beperking:** de monitor kijkt één keer per dag. Een loop die onaangekondigd opent en binnen een paar uur vol is,
+missen we nog steeds.

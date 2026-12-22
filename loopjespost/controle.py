@@ -8,14 +8,18 @@ from __future__ import annotations
 from typing import Callable
 
 from .extract import main_text
+from .loopjes import OPEN
 from .monitor import _squash
 
 
-def laatste_check(loopje: dict, fetch: Callable[[str], str]) -> str | None:
+def laatste_check(loopje: dict, fetch: Callable[[str], str], soort: str = "") -> str | None:
     """None when it is safe to send, otherwise the reason not to."""
-    if loopje.get("handmatig"):
-        return None  # Dirk filled in the date himself: his word counts
-    zin, url = loopje.get("bron_zin"), loopje.get("bron_url")
+    if soort == OPEN:  # this mail rests on the sentence that says it is open, not on a date
+        eigen, zin, url = (loopje.get(k) for k in ("status_handmatig", "status_zin", "status_url"))
+    else:
+        eigen, zin, url = (loopje.get(k) for k in ("handmatig", "bron_zin", "bron_url"))
+    if eigen:
+        return None  # Dirk filled it in himself: his word counts
     if not zin or not url:
         return "geen bronzin bekend om te controleren"
     try:

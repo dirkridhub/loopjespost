@@ -16,6 +16,8 @@ from .status import effective_status
 TZ = ZoneInfo("Europe/Amsterdam")
 VOORAF = "voor"      # the mail the day before
 DAG = "dag"          # the mail on the day itself
+OPEN = "open"        # instead of those two: registration turned out to be open already
+OPEN_DAYS = 2        # keep trying that mail until this many days after we saw it
 SENDABLE = ("nog_niet_open", "onbekend")
 
 
@@ -26,7 +28,7 @@ def bouw_lijst(events: list[dict], data_dir: Path, nu: dt.datetime) -> dict:
         state_path = data_dir / "state" / f"{event['id']}.json"
         state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
         s = effective_status(event, state.get("status"))
-        opent = s["inschrijving_opent_datum"]
+        opent, status = s["inschrijving_opent_datum"], s["inschrijving_status"]
         loopjes.append({
             "id": event["id"],
             "naam": event["naam"],
@@ -36,7 +38,11 @@ def bouw_lijst(events: list[dict], data_dir: Path, nu: dt.datetime) -> dict:
             "inschrijfpagina": event.get("inschrijfpagina") or "",
             "verkoopt_vaak_uit": bool(event.get("verkoopt_vaak_uit")),
             "datum_loopje": s["datum_loopje"]["waarde"],
-            "status": s["inschrijving_status"]["waarde"],
+            "status": status["waarde"],
+            "status_zin": status["bron_zin"],
+            "status_url": status["bron_url"],
+            "status_handmatig": status["handmatig"],
+            "open_sinds": state.get("open_sinds") or "",
             "opent_datum": opent["waarde"],
             "opent_tijd": s["inschrijving_opent_tijd"]["waarde"],
             "bron_zin": opent["bron_zin"],
@@ -106,21 +112,57 @@ def planning(loopje: dict) -> dict[str, tuple[dt.datetime, dt.datetime]] | None:
             DAG: (_at(day, 7), _at(day, 12))}
 
 
+def open_venster(loopje: dict) -> tuple[dt.datetime, dt.datetime] | None:
+    """(from, until) for the "now open" mail, or None when we did not see this race open."""
+    if loopje["status"] != "open" or not loopje.get("open_sinds"):
+        return None
+    seen = dt.date.fromisoformat(loopje["open_sinds"])
+    return _at(seen, 7), _at(seen + dt.timedelta(days=OPEN_DAYS), 23)
+
+
+def _open_mail(loopje: dict, nu: dt.datetime) -> list[tuple[str, dt.datetime]]:
+    window = open_venster(loopje)
+    if not window or not window[0] <= nu < window[1]:
+        return []
+    local = nu.astimezone(TZ)
+    if loopje.get("datum_loopje") and loopje["datum_loopje"] < local.date().isoformat():
+        return []
+    if not 7 <= local.hour < 23:  # not in the night
+        return []
+    return [(OPEN, _at(local.date(), 23))]
+
+
 def aan_de_beurt(loopje: dict, nu: dt.datetime) -> list[tuple[str, dt.datetime]]:
     """Mails for this race that should go out now: [(soort, deadline)]."""
-    if loopje["status"] not in SENDABLE:
+    if loopje["status"] not in (*SENDABLE, "open"):
         return []
-    plan = planning(loopje)
-    if not plan:
-        return []
-    return [(soort, until) for soort, (start, until) in plan.items() if start <= nu < until]
+    plan = planning(loopje) or {}
+    due = [(soort, until) for soort, (start, until) in plan.items() if start <= nu < until]
+    # "Open" while the date is still ahead (early birds, or a misread page): keep to the date.
+    ahead = plan and opening(loopje) > nu
+    if loopje["status"] == "open" and not due and not ahead:
+        return _open_mail(loopje, nu)
+    return due
 
 
-def afgelopen(loopjes: list[dict], nu: dt.datetime) -> list[str]:
-    """Races whose registration opened more than a day ago: their follow-links can go."""
-    out = []
+def afgelopen(loopjes: list[dict], nu: dt.datetime) -> dict[str, dt.datetime]:
+    """Races whose registration opened and whose mails are done: {id: moment it opened}.
+
+    Follow-links from before that moment can go. Someone who follows the race later (it is full
+    and they want next year's mail) stays.
+    """
+    out = {}
     for loopje in loopjes:
-        open_at = opening(loopje)
-        if open_at and nu - open_at > dt.timedelta(days=1):
-            out.append(loopje["id"])
+        window = open_venster(loopje)
+        if window and nu < window[1]:
+            continue  # the "now open" mail may still have to go out
+        plan = planning(loopje)
+        if plan:
+            opened = max(opening(loopje), plan[DAG][1])
+            if window:
+                opened = max(opened, window[0])
+            if nu - opening(loopje) > dt.timedelta(days=1):
+                out[loopje["id"]] = min(opened, nu)
+        elif window:
+            out[loopje["id"]] = window[1]
     return out

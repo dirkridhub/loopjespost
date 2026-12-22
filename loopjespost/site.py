@@ -19,7 +19,7 @@ from .loopjes import TZ, bouw_lijst
 from .merk import ROOT, merk
 from .plaatsen import coordinaten
 
-PRIVACY_UPDATED = "18 december 2026"
+PRIVACY_UPDATED = "22 december 2026"
 
 
 MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus",

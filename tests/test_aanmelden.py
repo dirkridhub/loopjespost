@@ -86,7 +86,7 @@ def test_unsubscribe_everything_really_deletes(boek):
 def test_cleanup_follows_the_retention_periods(boek):
     boek.aanmelden("nooit@example.com", ["x"], at("2026-12-01T10:00"))
     abonnee = confirmed(boek, races=["posbankloop", "stuwwalloop"])
-    out = boek.opruimen(at("2026-12-20T12:00"), afgelopen_loopjes=["posbankloop"])
+    out = boek.opruimen(at("2026-12-20T12:00"), afgelopen_loopjes={"posbankloop": at("2026-12-20T11:00")})
     assert out["onbevestigd_verwijderd"] == 1
     assert boek.via_sleutel(abonnee["sleutel"])["loopjes"] == ["stuwwalloop"]
 

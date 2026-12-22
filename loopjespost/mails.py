@@ -6,7 +6,7 @@ import html
 from dataclasses import dataclass, field
 from urllib.parse import urlencode
 
-from .loopjes import DAG, VOORAF, opening
+from .loopjes import DAG, OPEN, VOORAF, opening
 from .merk import merk
 
 WEEKDAYS = ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"]
@@ -56,14 +56,14 @@ def _extra(soort: str) -> list:
     return [tekst] if tekst else []
 
 
-def _footer(sleutel: str, loopje: dict | None) -> list:
+def _footer(sleutel: str, loopje: dict | None, aantal: str = "Per loop krijg je er twee: de dag ervoor en op de dag zelf.") -> list:
     m = merk()
     lines = []
     if (m.get("sponsorregel") or "").strip():
         lines.append(m["sponsorregel"].strip())
     if loopje:
         lines.append(f"Je krijgt deze mail omdat je via {m['naam']} een seintje wilde voor {loopje['naam']}. "
-                     "Per loop krijg je er twee: de dag ervoor en op de dag zelf.")
+                     + aantal)
         lines.append(("Geen mails meer over deze loop", link("afmelden", s=sleutel, l=loopje["id"])))
     lines.append(("Je lopen bekijken of aanpassen", link("mijn", s=sleutel)))
     lines.append(("Helemaal afmelden", link("afmelden", s=sleutel)))
@@ -115,7 +115,30 @@ def _when(loopje: dict, soort: str) -> tuple[str, str]:
     return f"Vannacht om {tijd}", f"vannacht om {tijd} ({datum(day)})"
 
 
+def _nu_open(email: str, sleutel: str, loopje: dict, deadline: dt.datetime) -> Mail:
+    """Registration opened without us knowing the date beforehand: one mail, right away."""
+    m = merk()
+    naam = loopje["naam"]
+    paragraphs = ["Hoi,", f"De inschrijving van {naam} is nu open. Hier schrijf je je in:",
+                  (f"Schrijf je in voor {naam}", loopje.get("inschrijfpagina") or loopje.get("website"))]
+    if loopje.get("verkoopt_vaak_uit"):
+        paragraphs.append("Wees er snel bij, want deze loop raakt vaak vol.")
+    if loopje.get("status_zin") and not loopje.get("status_handmatig"):
+        paragraphs.append(f"Zo staat het op de site van de organisator: \"{loopje['status_zin']}\"")
+    paragraphs += _extra("nu_open")
+    race = ""
+    if loopje.get("datum_loopje"):
+        race = f" op {datum(dt.date.fromisoformat(loopje['datum_loopje']))}"
+    paragraphs.append(f"Dit was mijn laatste mail over {naam}. Succes, en een fijne loop{race}!\n{m['eigenaar']}")
+    text, page = _render(paragraphs + _footer(
+        sleutel, loopje, "Ik wist de openingsdatum niet op tijd, daarom krijg je hem nu pas."))
+    return Mail(to=email, subject=f"De inschrijving van {naam} is nu open", text=text, html=page,
+                headers=_unsubscribe_headers(sleutel), send_before=deadline)
+
+
 def seintje(email: str, sleutel: str, loopje: dict, soort: str, deadline: dt.datetime) -> Mail:
+    if soort == OPEN:
+        return _nu_open(email, sleutel, loopje, deadline)
     m = merk()
     start, when = _when(loopje, soort)
     subject = f"{start} opent de inschrijving van {loopje['naam']}"

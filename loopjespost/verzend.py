@@ -16,7 +16,7 @@ from typing import Callable
 from . import mails
 from .adresboek import Adresboek, database_url, verbind
 from .controle import laatste_check
-from .loopjes import TZ, aan_de_beurt, afgelopen, lees_lijst
+from .loopjes import OPEN, TZ, aan_de_beurt, afgelopen, lees_lijst
 from .postbode import Postbode, uit_omgeving
 
 
@@ -42,16 +42,19 @@ def ronde(
             ontvangers = boek.ontvangers(loopje["id"], soort)
             if not ontvangers:
                 continue
-            reden = laatste_check(loopje, fetch)
+            reden = laatste_check(loopje, fetch, soort)
             if reden:
                 log["tegengehouden"].append(f"{loopje['id']}/{soort}: {reden}")
-                if boek.eerste_keer(f"tegengehouden:{loopje['id']}:{soort}:{loopje['opent_datum']}", nu):
+                dag = loopje["open_sinds"] if soort == OPEN else loopje["opent_datum"]
+                if boek.eerste_keer(f"tegengehouden:{loopje['id']}:{soort}:{dag}", nu):
+                    wat = ("Is de inschrijving echt open? Zet dan status: open" if soort == OPEN
+                           else "Klopt de datum wel? Zet hem dan")
                     postbode.stuur(mails.melding(
                         f"Mail tegengehouden: {loopje['naam']}",
                         [f"De mail '{soort}' voor {loopje['naam']} ({len(ontvangers)} ontvangers) is niet verstuurd.",
                          f"Reden: {reden}.",
-                         "Elke 15 minuten wordt het opnieuw geprobeerd, tot "
-                         f"{deadline.astimezone(TZ):%d-%m %H:%M}. Klopt de datum wel? Zet hem dan in "
+                         f"Elk{' uur' if soort == OPEN else 'e 15 minuten'} wordt het opnieuw geprobeerd, tot "
+                         f"{deadline.astimezone(TZ):%d-%m %H:%M}. {wat} in "
                          f"events/{loopje['id']}.yaml (dat telt als jouw bevestiging).",
                          (loopje["naam"], loopje.get("bron_url") or loopje.get("website"))]))
                 continue
@@ -88,7 +91,12 @@ def database_nodig(lijst: dict, nu: dt.datetime) -> bool:
         return True
     if nu - dt.datetime.fromisoformat(lijst["gemaakt_op"]) > dt.timedelta(hours=36):
         return True
-    return any(aan_de_beurt(loopje, nu) for loopje in lijst["loopjes"])
+    soorten = {soort for loopje in lijst["loopjes"] for soort, _ in aan_de_beurt(loopje, nu)}
+    if soorten - {OPEN}:
+        return True
+    # "Now open" stays due for two days. Send right after a new list, then retry once an hour.
+    vers = nu - dt.datetime.fromisoformat(lijst["gemaakt_op"]) < dt.timedelta(minutes=30)
+    return OPEN in soorten and (vers or nu.minute < 15)
 
 
 def ronde_uit_omgeving(nu: dt.datetime) -> dict:

@@ -33,6 +33,7 @@ mail_extra:
   bevestiging: ""   # de mail "Bevestig je aanmelding"
   dag_ervoor: ""    # het seintje de dag voordat de inschrijving opent
   dag_zelf: ""      # het seintje op de dag zelf
+  nu_open: ""       # als de inschrijving onverwacht al open is
 
 # Sponsorregel, klein onderaan elk seintje. Leeg laten = weglaten.
 sponsorregel: ""

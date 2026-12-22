@@ -13,6 +13,8 @@ import sqlite3
 import ssl
 from urllib.parse import quote, unquote, urlparse
 
+from .loopjes import DAG, OPEN
+
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 CONFIRM_DAYS = 7               # unconfirmed sign-ups are removed after this (privacy advice)
 RESEND_MINUTES = 10            # at most one confirmation mail per address per 10 minutes
@@ -239,13 +241,17 @@ class Adresboek:
 
     # -- sending --------------------------------------------------------------------------
     def ontvangers(self, loopje: str, soort: str) -> list[dict]:
-        """Confirmed followers of a race that have not yet had this mail."""
+        """Confirmed followers of a race that have not yet had this mail.
+
+        The "now open" mail replaces the day mail, so whoever had that one is skipped: never more than two.
+        """
+        gehad = (soort, DAG) if soort == OPEN else (soort, soort)
         return self._rows(
             "SELECT a.id, a.email, a.sleutel FROM abonnees a JOIN volgt v ON v.abonnee_id = a.id "
             "WHERE v.loopje_id = ? AND v.bevestigd_op IS NOT NULL AND a.bevestigd_op IS NOT NULL "
             "AND NOT EXISTS (SELECT 1 FROM verzonden z WHERE z.abonnee_id = a.id "
-            "AND z.loopje_id = v.loopje_id AND z.soort = ?) ORDER BY a.id",
-            (loopje, soort))
+            "AND z.loopje_id = v.loopje_id AND z.soort IN (?, ?)) ORDER BY a.id",
+            (loopje, *gehad))
 
     def markeer_verzonden(self, abonnee_id: str, loopje: str, soort: str, nu: dt.datetime):
         self._q("INSERT INTO verzonden (abonnee_id, loopje_id, soort, op) VALUES (?, ?, ?, ?) "
@@ -261,7 +267,7 @@ class Adresboek:
         return True
 
     # -- housekeeping (retention periods from the privacy advice) --------------------------
-    def opruimen(self, nu: dt.datetime, afgelopen_loopjes: list[str]) -> dict:
+    def opruimen(self, nu: dt.datetime, afgelopen_loopjes: dict[str, dt.datetime]) -> dict:
         grens = tijd(nu - dt.timedelta(days=CONFIRM_DAYS))
         oud = self._rows("SELECT id FROM abonnees WHERE bevestigd_op IS NULL AND aangemeld_op < ?", (grens,))
         for row in oud:
@@ -270,8 +276,9 @@ class Adresboek:
         pending = cur.rowcount
         # After registration opened, the link to that race (and its sent-log) has done its job.
         links = 0
-        for loopje in afgelopen_loopjes:
-            links += self._q("DELETE FROM volgt WHERE loopje_id = ?", (loopje,)).rowcount
+        for loopje, geopend in afgelopen_loopjes.items():
+            links += self._q("DELETE FROM volgt WHERE loopje_id = ? AND aangevraagd_op < ?",
+                             (loopje, tijd(geopend))).rowcount
             self._q("DELETE FROM verzonden WHERE loopje_id = ?", (loopje,))
         self._q("DELETE FROM meldingen WHERE op < ?", (tijd(nu - dt.timedelta(days=60)),))
         self.commit()

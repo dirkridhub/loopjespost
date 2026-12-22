@@ -17,6 +17,7 @@ from .events import load_events
 from .extract import fingerprint, main_text
 from .fetch import Fetcher
 from .issues import create_issue, resolve_issues
+from .status import effective_status
 
 ROOT = Path(__file__).resolve().parent.parent
 # Bump when the reading rules change: every race is then read again once.
@@ -264,6 +265,26 @@ def check_event(
     return "gewijzigd" if _record_change(data_dir, event, today, fields, previous) else "pagina anders, status gelijk"
 
 
+def _reader_status(event: dict, state: dict) -> str:
+    return effective_status(event, state.get("status"))["inschrijving_status"]["waarde"]
+
+
+def note_opening(event: dict, state: dict, before: dict, today: str) -> dict:
+    """Remember the day we first saw registration open (open_sinds), for the "now open" mail.
+
+    Looks at what readers see, so a correction by Dirk in events/ counts too. A race that is
+    already open the first time we look gets no open_sinds: we do not know when it opened.
+    """
+    now = _reader_status(event, state)
+    old = before.get("status_getoond") or (_reader_status(event, before) if before.get("status") else None)
+    state = dict(state, status_getoond=now)
+    if now != "open":
+        state.pop("open_sinds", None)
+    elif old not in (None, "open"):
+        state["open_sinds"] = today
+    return state
+
+
 def run(root: Path = ROOT) -> int:
     today = dt.datetime.now(ZoneInfo("Europe/Amsterdam")).date().isoformat()
     events = load_events(root / "events")
@@ -275,6 +296,8 @@ def run(root: Path = ROOT) -> int:
         return ai.read_status(text, name, day)
 
     for event in events:
+        state_path = data_dir / "state" / f"{event['id']}.json"
+        before = _read_json(state_path, {})
         try:
             outcome = check_event(
                 event, fetch=fetcher.get, read=read, open_issue=create_issue, resolve_issues=resolve_issues,
@@ -282,11 +305,11 @@ def run(root: Path = ROOT) -> int:
             )
         except Exception as e:  # one broken site must not stop the run
             outcome = "fout"
-            state_path = data_dir / "state" / f"{event['id']}.json"
             state = _read_json(state_path, {})
             state["laatste_fout"] = f"{today}: {e}"
             _write_json(state_path, state)
             print(f"FOUT {event['id']}: {e}", file=sys.stderr)
+        _write_json(state_path, note_opening(event, _read_json(state_path, {}), before, today))
         results.setdefault(outcome, []).append(event["id"])
         print(f"{event['id']}: {outcome}")
 
