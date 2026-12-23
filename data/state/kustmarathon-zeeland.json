@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-12-22",
-  "hash": "a5ed5a31defecab9319ee710507e6d947d04c88ea5e86c4c48bf947a2109cf9b",
+  "gecontroleerd_op": "2026-12-23",
+  "hash": "1cc90085f8ed7e234149b7076ea73fa11da059232eafcb22fa06d86e61b1263f",
   "status": {
     "datum_loopje": {
       "bron_url": "https://www.kustmarathon.nl/",
@@ -26,5 +26,6 @@
       "waarde": "onbekend",
       "zekerheid": "laag"
     }
-  }
+  },
+  "status_getoond": "nog_niet_open"
 }

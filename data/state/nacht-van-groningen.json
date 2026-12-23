@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-12-22",
-  "hash": "af7f829c010e7e72b5ef3308a4b15e1e99de6f34a0cf1823cef596ca38c77d17",
+  "gecontroleerd_op": "2026-12-23",
+  "hash": "77fcecac9811ef739ba2c42f0e71c6de7c1e4f83c61929dffac820db65f05d97",
   "status": {
     "datum_loopje": {
       "bron_url": "https://nachtvangroningen.nl/",
@@ -26,5 +26,6 @@
       "waarde": "vol",
       "zekerheid": "hoog"
     }
-  }
+  },
+  "status_getoond": "vol"
 }

@@ -1,5 +1,31 @@
 {
-  "gecontroleerd_op": "2026-12-22",
-  "hash": "4bd4009915dbe9add30ef6fe63dfffd1a23368a632cdcb36c9ac8c44f680ea4c",
-  "wacht_op_controle": "https://github.com/dirkridhub/loopjespost/issues/18"
+  "gecontroleerd_op": "2026-12-23",
+  "hash": "42df4ea6db0d067d65acd88ab7146a2464425c8337c361f082cf32354ad9b719",
+  "status": {
+    "datum_loopje": {
+      "bron_url": "https://www.egmondhalvemarathon.nl/",
+      "bron_zin": "De Egmond Halve Marathon vindt plaats op zondag 10 januari 2027.",
+      "waarde": "2027-01-10",
+      "zekerheid": "hoog"
+    },
+    "inschrijving_opent_datum": {
+      "bron_url": "https://www.egmondhalvemarathon.nl/inschrijven",
+      "bron_zin": "De reguliere inschrijving opent 27 juli",
+      "waarde": "2026-07-27",
+      "zekerheid": "middel"
+    },
+    "inschrijving_opent_tijd": {
+      "bron_url": "",
+      "bron_zin": "",
+      "waarde": "",
+      "zekerheid": "laag"
+    },
+    "inschrijving_status": {
+      "bron_url": "https://www.egmondhalvemarathon.nl/inschrijven",
+      "bron_zin": "De individuele Halve Marathon is uitverkocht, maar je kan jezelf nog op de wachtlijst plaatsen.",
+      "waarde": "vol",
+      "zekerheid": "hoog"
+    }
+  },
+  "status_getoond": "vol"
 }

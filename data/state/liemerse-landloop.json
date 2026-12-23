@@ -1,5 +1,5 @@
 {
-  "gecontroleerd_op": "2026-12-22",
+  "gecontroleerd_op": "2026-12-23",
   "hash": "2665bf36fe8280c7811fde249ff4eb8224b2cf7eff7bf3e44acecee0161dc21d",
   "status": {
     "datum_loopje": {
@@ -26,5 +26,6 @@
       "waarde": "onbekend",
       "zekerheid": "laag"
     }
-  }
+  },
+  "status_getoond": "onbekend"
 }
