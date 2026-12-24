@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-12-23",
-  "hash": "61624fddcd1b5f8814d83a7c965325eefacc70e7ce00a97a076fc315298172c3",
+  "gecontroleerd_op": "2026-12-24",
+  "hash": "dc6316bdd6ef72abc097e532931215b9ce1f523c5f98182889e16ac71bf95fe8",
   "status": {
     "datum_loopje": {
       "bron_url": "https://nnmarathonrotterdam.nl/",
@@ -22,7 +22,7 @@
     },
     "inschrijving_status": {
       "bron_url": "https://nnmarathonrotterdam.nl/",
-      "bron_zin": "NN MARATHON Rotterdam 42,195 km MEER INFO Uitverkocht",
+      "bron_zin": "Uitverkocht",
       "waarde": "vol",
       "zekerheid": "hoog"
     }
