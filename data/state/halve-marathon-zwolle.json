@@ -1,6 +1,7 @@
 {
   "gecontroleerd_op": "2026-12-25",
   "hash": "40e34dbfd3428e012f74672d0ed4c26d262e4dda0010ef02fe91401a2d9284ae",
+  "laatste_fout": "2026-12-26: https://halvemarathonzwolle.nl/: HTTPSConnectionPool(host='halvemarathonzwolle.nl', port=443): Read timed out. (read timeout=20)",
   "status": {
     "datum_loopje": {
       "bron_url": "https://halvemarathonzwolle.nl/",

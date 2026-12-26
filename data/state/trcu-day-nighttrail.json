@@ -1,6 +1,7 @@
 {
   "gecontroleerd_op": "2026-12-25",
   "hash": "7360eb4ddfe2900d7a1a09a9e5b787f05afaa711a1b18a59eac9f209ba127417",
+  "laatste_fout": "2026-12-26: https://trcu.nl/day-nighttrail: HTTPSConnectionPool(host='trcu.nl', port=443): Max retries exceeded with url: /day-nighttrail (Caused by NewConnectionError(\"HTTPSConnection(host='trcu.nl', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
   "status": {
     "datum_loopje": {
       "bron_url": "https://trcu.nl/day-nighttrail",

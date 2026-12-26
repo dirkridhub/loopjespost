@@ -1,6 +1,7 @@
 {
   "gecontroleerd_op": "2026-12-25",
   "hash": "f068bbd5929be7125da0caa187e5efe1087df73f3259aa7c1a949dfa1260d4fd",
+  "laatste_fout": "2026-12-26: https://cairnadventures.nl/trail/veluwezoom-trail/: HTTPSConnectionPool(host='cairnadventures.nl', port=443): Max retries exceeded with url: /trail/veluwezoom-trail/ (Caused by NewConnectionError(\"HTTPSConnection(host='cairnadventures.nl', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
   "status": {
     "datum_loopje": {
       "bron_url": "https://cairnadventures.nl/trail/veluwezoom-trail/",
