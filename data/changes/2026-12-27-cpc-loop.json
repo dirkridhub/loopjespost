@@ -1,0 +1,16 @@
+[
+  {
+    "datum": "2026-12-27",
+    "loopje": "cpc-loop",
+    "naam": "CPC Loop Den Haag",
+    "wijzigingen": [
+      {
+        "bron_url": "https://nncpcloopdenhaag.nl/",
+        "bron_zin": "15/10/2026 Inschrijvingen geopend voor de NN CPC Loop Den Haag 2027!",
+        "nieuw": "2026-10-15",
+        "oud": "",
+        "veld": "inschrijving_opent_datum"
+      }
+    ]
+  }
+]

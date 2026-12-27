@@ -1,10 +1,10 @@
 {
-  "gecontroleerd_op": "2026-12-26",
-  "hash": "115efbbb3a4471993f528bac48a62cd117ba5446d2c742273a04a7a8bb8512d1",
+  "gecontroleerd_op": "2026-12-27",
+  "hash": "4be3f8e4b0e467560341618212700e7c6152cdda83458cbdd240f5faf8f1ccbd",
   "status": {
     "datum_loopje": {
       "bron_url": "https://nnmarathonrotterdam.nl/",
-      "bron_zin": "Zaterdag 10 & zondag 11 APRIL 2027",
+      "bron_zin": "zondag 11 april 2027",
       "waarde": "2027-04-11",
       "zekerheid": "hoog"
     },
@@ -22,7 +22,7 @@
     },
     "inschrijving_status": {
       "bron_url": "https://nnmarathonrotterdam.nl/",
-      "bron_zin": "Uitverkocht",
+      "bron_zin": "NN MARATHON Rotterdam 42,195 km MEER INFO Uitverkocht",
       "waarde": "vol",
       "zekerheid": "hoog"
     }

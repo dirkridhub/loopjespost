@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-12-26",
-  "hash": "3a70aba8cb33d81add7e3d1ae4a9e582af3e4369e64872b4f25b4f3adbb39e2b",
+  "gecontroleerd_op": "2026-12-27",
+  "hash": "90d3f5e107fd94191e12f62625393cb6b27409f350044e76326df7630fed1b97",
   "status": {
     "datum_loopje": {
       "bron_url": "https://nncpcloopdenhaag.nl/",
@@ -9,10 +9,10 @@
       "zekerheid": "hoog"
     },
     "inschrijving_opent_datum": {
-      "bron_url": "",
-      "bron_zin": "",
-      "waarde": "",
-      "zekerheid": "laag"
+      "bron_url": "https://nncpcloopdenhaag.nl/",
+      "bron_zin": "15/10/2026 Inschrijvingen geopend voor de NN CPC Loop Den Haag 2027!",
+      "waarde": "2026-10-15",
+      "zekerheid": "middel"
     },
     "inschrijving_opent_tijd": {
       "bron_url": "",
@@ -22,7 +22,7 @@
     },
     "inschrijving_status": {
       "bron_url": "https://nncpcloopdenhaag.nl/",
-      "bron_zin": "Inschrijvingen geopend voor de NN CPC Loop Den Haag 2027!",
+      "bron_zin": "De inschrijvingen voor de NN CPC Loop Den Haag 2027 zijn geopend.",
       "waarde": "open",
       "zekerheid": "hoog"
     }

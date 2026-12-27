@@ -1,10 +1,10 @@
 {
-  "gecontroleerd_op": "2026-12-26",
-  "hash": "b633219198f37a85859dd899d8647777cff09ccf3ad0f35228bbe95d5353c771",
+  "gecontroleerd_op": "2026-12-27",
+  "hash": "2665bf36fe8280c7811fde249ff4eb8224b2cf7eff7bf3e44acecee0161dc21d",
   "status": {
     "datum_loopje": {
       "bron_url": "https://liemerselandloop.nl/",
-      "bron_zin": "Op 23 mei 2027 zien we elkaar weer.",
+      "bron_zin": "Wie weet tot de volgende editie op Zondag 23 Mei 2027",
       "waarde": "2027-05-23",
       "zekerheid": "hoog"
     },
