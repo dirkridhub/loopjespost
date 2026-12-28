@@ -1,10 +1,10 @@
 {
-  "gecontroleerd_op": "2026-12-27",
-  "hash": "4be3f8e4b0e467560341618212700e7c6152cdda83458cbdd240f5faf8f1ccbd",
+  "gecontroleerd_op": "2026-12-28",
+  "hash": "0fb9d470f9ce84ee5ba0e0643b3f58f5b13accb8799a4385a4388f03ea5c6893",
   "status": {
     "datum_loopje": {
       "bron_url": "https://nnmarathonrotterdam.nl/",
-      "bron_zin": "zondag 11 april 2027",
+      "bron_zin": "Zaterdag 10 & zondag 11 APRIL 2027",
       "waarde": "2027-04-11",
       "zekerheid": "hoog"
     },
