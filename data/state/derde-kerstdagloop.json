@@ -1,31 +1,35 @@
 {
-  "gecontroleerd_op": "2026-12-28",
-  "hash": "608e84fdb61b419d9a0f0cf30dd23c37a364327aac45adb9b419d4e43525274b",
+  "gecontroleerd_op": "2026-12-29",
+  "hash": "1897bf2a2f9ca16ec1074de4f2d6099b381e35c665d86e775221496ee0c9e48a",
   "status": {
     "datum_loopje": {
       "bron_url": "https://derdekerstdagloop.nl/",
       "bron_zin": "Op zondag 27 december 2026 organiseert atletiekvereniging Ciko'66",
-      "waarde": "2026-12-27",
+      "reden": "vorige editie (2026-12-27)",
+      "waarde": "",
       "zekerheid": "hoog"
     },
     "inschrijving_opent_datum": {
       "bron_url": "",
       "bron_zin": "",
+      "reden": "vorige editie (2026-12-27)",
       "waarde": "",
-      "zekerheid": "laag"
+      "zekerheid": "hoog"
     },
     "inschrijving_opent_tijd": {
       "bron_url": "",
       "bron_zin": "",
+      "reden": "vorige editie (2026-12-27)",
       "waarde": "",
-      "zekerheid": "laag"
+      "zekerheid": "hoog"
     },
     "inschrijving_status": {
-      "bron_url": "https://derdekerstdagloop.nl/",
-      "bron_zin": "HELAAS: HET MAXIMAAL AANTAL DEELNEMERS IS BEREIKT",
-      "waarde": "vol",
+      "bron_url": "",
+      "bron_zin": "",
+      "reden": "vorige editie (2026-12-27)",
+      "waarde": "onbekend",
       "zekerheid": "hoog"
     }
   },
-  "status_getoond": "vol"
+  "status_getoond": "onbekend"
 }

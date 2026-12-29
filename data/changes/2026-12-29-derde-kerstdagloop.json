@@ -1,0 +1,23 @@
+[
+  {
+    "datum": "2026-12-29",
+    "loopje": "derde-kerstdagloop",
+    "naam": "Derde Kerstdagloop",
+    "wijzigingen": [
+      {
+        "bron_url": "https://derdekerstdagloop.nl/",
+        "bron_zin": "Op zondag 27 december 2026 organiseert atletiekvereniging Ciko'66",
+        "nieuw": "",
+        "oud": "2026-12-27",
+        "veld": "datum_loopje"
+      },
+      {
+        "bron_url": "",
+        "bron_zin": "",
+        "nieuw": "onbekend",
+        "oud": "vol",
+        "veld": "inschrijving_status"
+      }
+    ]
+  }
+]
