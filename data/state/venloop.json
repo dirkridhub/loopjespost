@@ -1,28 +1,28 @@
 {
-  "gecontroleerd_op": "2026-12-29",
-  "hash": "1249e06f474e81d04929cfbfd892f67edaa209264587fd8f17465e8a9dfc6c2d",
+  "gecontroleerd_op": "2026-12-30",
+  "hash": "c0ec0a62070e70c2149d5aa95321ddde002a934631c6da9942e698194b2b42fe",
   "status": {
     "datum_loopje": {
       "bron_url": "https://venloop.nl/hardlopen/arrow-venloop/",
-      "bron_zin": "De 20e editie van de Arrow Venloop vindt plaats op zondag 21 maart 2027",
+      "bron_zin": "De 20e editie van de Arrow Venloop vindt plaats op zondag 21 maart 2027.",
       "waarde": "2027-03-21",
       "zekerheid": "hoog"
     },
     "inschrijving_opent_datum": {
       "bron_url": "https://venloop.nl/hardlopen/arrow-venloop/",
-      "bron_zin": "Inschrijven kan vanaf 1 augustus 2026, 00:00 uur",
+      "bron_zin": "Je kunt je hiervoor inschrijven vanaf 1 augustus 2026, 00:00 uur.",
       "waarde": "2026-08-01",
       "zekerheid": "hoog"
     },
     "inschrijving_opent_tijd": {
       "bron_url": "https://venloop.nl/hardlopen/arrow-venloop/",
-      "bron_zin": "Inschrijven kan vanaf 1 augustus 2026, 00:00 uur",
+      "bron_zin": "Je kunt je hiervoor inschrijven vanaf 1 augustus 2026, 00:00 uur.",
       "waarde": "00:00",
       "zekerheid": "hoog"
     },
     "inschrijving_status": {
       "bron_url": "https://venloop.nl/hardlopen/arrow-venloop/",
-      "bron_zin": "Inschrijven kan vanaf 1 augustus 2026, 00:00 uur",
+      "bron_zin": "Inschrijven kan vanaf 1 augustus 2026, 00:00 uur.",
       "waarde": "open",
       "zekerheid": "hoog"
     }

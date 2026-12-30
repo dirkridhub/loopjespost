@@ -1,0 +1,16 @@
+[
+  {
+    "datum": "2026-12-30",
+    "loopje": "singelloop-breda",
+    "naam": "Singelloop Breda",
+    "wijzigingen": [
+      {
+        "bron_url": "https://bredasesingelloop.nl/",
+        "bron_zin": "Individuele startbewijzen uitverkocht",
+        "nieuw": "vol",
+        "oud": "open",
+        "veld": "inschrijving_status"
+      }
+    ]
+  }
+]

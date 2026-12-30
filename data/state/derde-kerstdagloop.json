@@ -1,32 +1,29 @@
 {
-  "gecontroleerd_op": "2026-12-29",
-  "hash": "1897bf2a2f9ca16ec1074de4f2d6099b381e35c665d86e775221496ee0c9e48a",
+  "gecontroleerd_op": "2026-12-30",
+  "hash": "7f28a2ffef50b2fa40eed22e12fb2def4a049b89fd41acc2b84d589df573c46d",
   "status": {
     "datum_loopje": {
-      "bron_url": "https://derdekerstdagloop.nl/",
-      "bron_zin": "Op zondag 27 december 2026 organiseert atletiekvereniging Ciko'66",
-      "reden": "vorige editie (2026-12-27)",
+      "bron_url": "",
+      "bron_zin": "",
       "waarde": "",
-      "zekerheid": "hoog"
+      "zekerheid": "laag"
     },
     "inschrijving_opent_datum": {
       "bron_url": "",
       "bron_zin": "",
-      "reden": "vorige editie (2026-12-27)",
       "waarde": "",
-      "zekerheid": "hoog"
+      "zekerheid": "laag"
     },
     "inschrijving_opent_tijd": {
       "bron_url": "",
       "bron_zin": "",
-      "reden": "vorige editie (2026-12-27)",
       "waarde": "",
-      "zekerheid": "hoog"
+      "zekerheid": "laag"
     },
     "inschrijving_status": {
       "bron_url": "",
       "bron_zin": "",
-      "reden": "vorige editie (2026-12-27)",
+      "reden": "status zonder datum van het loopje",
       "waarde": "onbekend",
       "zekerheid": "hoog"
     }
