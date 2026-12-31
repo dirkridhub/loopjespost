@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-12-30",
-  "hash": "6546f14821cca7d76689941780a19db05ec0edb7cdc02ba9cd4c3b0d7f38cd5d",
+  "gecontroleerd_op": "2026-12-31",
+  "hash": "546d8cc857c49857aa319279adc892f64a50ec1ab456c01c01da4dd256f9cacb",
   "status": {
     "datum_loopje": {
       "bron_url": "https://www.tcsamsterdammarathon.nl/",
@@ -22,11 +22,10 @@
     },
     "inschrijving_status": {
       "bron_url": "https://www.tcsamsterdammarathon.nl/",
-      "bron_zin": "Register now",
-      "waarde": "open",
+      "bron_zin": "Sold out 42.2 km TCS Marathon",
+      "waarde": "vol",
       "zekerheid": "hoog"
     }
   },
-  "status_getoond": "open",
-  "wacht_op_controle": "https://github.com/dirkridhub/loopjespost/issues/22"
+  "status_getoond": "vol"
 }
