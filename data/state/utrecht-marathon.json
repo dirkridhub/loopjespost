@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-12-31",
-  "hash": "24fcc95bc80f19c73f4926433b4fa137edbd7b34e9b6e003ffeaff706967b9c8",
+  "gecontroleerd_op": "2027-01-01",
+  "hash": "1dc51fa69beb268a00ff941ff709a32841ac24c77e30a236569e39e70afe3531",
   "status": {
     "datum_loopje": {
       "bron_url": "https://utrechtmarathon.com/",
@@ -12,7 +12,7 @@
       "bron_url": "https://utrechtmarathon.com/",
       "bron_zin": "16/12/2026 Inschrijvingen HiPRO Utrecht Marathon 2027 geopend",
       "waarde": "2026-12-16",
-      "zekerheid": "hoog"
+      "zekerheid": "middel"
     },
     "inschrijving_opent_tijd": {
       "bron_url": "",
@@ -22,7 +22,7 @@
     },
     "inschrijving_status": {
       "bron_url": "https://utrechtmarathon.com/",
-      "bron_zin": "De inschrijvingen voor de HiPRO Utrecht Marathon 2027 zijn officieel geopend!",
+      "bron_zin": "Inschrijvingen HiPRO Utrecht Marathon 2027 geopend",
       "waarde": "open",
       "zekerheid": "hoog"
     }

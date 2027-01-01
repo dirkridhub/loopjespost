@@ -1,0 +1,16 @@
+[
+  {
+    "datum": "2027-01-01",
+    "loopje": "kustmarathon-zeeland",
+    "naam": "Kustmarathon Zeeland",
+    "wijzigingen": [
+      {
+        "bron_url": "https://www.kustmarathon.nl/",
+        "bron_zin": "Kustmarathon 2 oktober 2027 Vol",
+        "nieuw": "vol",
+        "oud": "onbekend",
+        "veld": "inschrijving_status"
+      }
+    ]
+  }
+]

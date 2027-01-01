@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2026-12-31",
-  "hash": "143869241b2ecb4ede8ee0e05315a8c190e3f1420f42a2fc50a66f9b1e96c93f",
+  "gecontroleerd_op": "2027-01-01",
+  "hash": "c01d3f665fd7bc40d15666c5d3f9fa721ad7d26d2c1b9446e5fafb45726b8694",
   "status": {
     "datum_loopje": {
       "bron_url": "http://www.texeltrail.nl/",
@@ -27,5 +27,6 @@
       "zekerheid": "hoog"
     }
   },
-  "status_getoond": "vol"
+  "status_getoond": "vol",
+  "wacht_op_controle": "https://github.com/dirkridhub/loopjespost/issues/24"
 }
