@@ -1,6 +1,7 @@
 {
-  "gecontroleerd_op": "2027-01-01",
-  "hash": "77fcecac9811ef739ba2c42f0e71c6de7c1e4f83c61929dffac820db65f05d97",
+  "gecontroleerd_op": "2027-01-02",
+  "hash": "09a93d6454f6c7ff33c1e24f9367c5fae8f77d758058237c1a9d66598bd8ab71",
+  "open_sinds": "2027-01-02",
   "status": {
     "datum_loopje": {
       "bron_url": "https://nachtvangroningen.nl/",
@@ -22,10 +23,10 @@
     },
     "inschrijving_status": {
       "bron_url": "https://nachtvangroningen.nl/",
-      "bron_zin": "10 Kilometer Meer info Uitverkocht! 10 Engelse Mijl Meer info Uitverkocht! HALVE Marathon Meer info Uitverkocht!",
-      "waarde": "vol",
+      "bron_zin": "De inschrijvingen voor de 25e editie van de Lagro Ebens Nacht van Groningen zijn geopend.",
+      "waarde": "open",
       "zekerheid": "hoog"
     }
   },
-  "status_getoond": "vol"
+  "status_getoond": "open"
 }

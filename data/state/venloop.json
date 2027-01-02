@@ -1,6 +1,6 @@
 {
-  "gecontroleerd_op": "2027-01-01",
-  "hash": "c583fef6928a2f66a249fe16a7576c8890c786bf4fc77f6835e3c71b68aef7ef",
+  "gecontroleerd_op": "2027-01-02",
+  "hash": "cf73d2354734042004a7db3ae7cd7aba9f313fef43ca87fa1ca1d3c4c46ab6f3",
   "status": {
     "datum_loopje": {
       "bron_url": "https://venloop.nl/hardlopen/arrow-venloop/",
@@ -12,7 +12,7 @@
       "bron_url": "https://venloop.nl/hardlopen/arrow-venloop/",
       "bron_zin": "Je kunt je hiervoor inschrijven vanaf 1 augustus 2026, 00:00 uur.",
       "waarde": "2026-08-01",
-      "zekerheid": "hoog"
+      "zekerheid": "middel"
     },
     "inschrijving_opent_tijd": {
       "bron_url": "https://venloop.nl/hardlopen/arrow-venloop/",
@@ -22,7 +22,7 @@
     },
     "inschrijving_status": {
       "bron_url": "https://venloop.nl/hardlopen/arrow-venloop/",
-      "bron_zin": "Inschrijven kan vanaf 1 augustus 2026, 00:00 uur.",
+      "bron_zin": "Halve marathon (18 jaar en ouder) € 35,00 (uitverkocht)",
       "waarde": "open",
       "zekerheid": "hoog"
     }

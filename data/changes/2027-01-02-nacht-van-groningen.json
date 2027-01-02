@@ -1,0 +1,16 @@
+[
+  {
+    "datum": "2027-01-02",
+    "loopje": "nacht-van-groningen",
+    "naam": "Nacht van Groningen",
+    "wijzigingen": [
+      {
+        "bron_url": "https://nachtvangroningen.nl/",
+        "bron_zin": "De inschrijvingen voor de 25e editie van de Lagro Ebens Nacht van Groningen zijn geopend.",
+        "nieuw": "open",
+        "oud": "vol",
+        "veld": "inschrijving_status"
+      }
+    ]
+  }
+]
